@@ -1,6 +1,6 @@
 # Batoi UIF
 
-Framework version: 4.0.0. The 3.1-compatible facade is retained. Local theme authoring remains experimental; hosted connectors and manual integration acceptance are not certified.
+Framework version: 4.1.0. The 3.1-compatible facade is retained. Local theme authoring remains experimental; hosted connectors and manual integration acceptance are not certified.
 
 - [UIF 4 architecture](docs/v4-architecture.md)
 - [Theme authoring](docs/theme-authoring.md)

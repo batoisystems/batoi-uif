@@ -10,7 +10,7 @@ Batoi UIF is a dependency-free frontend application interface framework for serv
 
 It is designed as the frontend foundation for Batoi RAD and as a future open-source framework for HTML-first applications that need app-like behavior without shipping a large runtime stack.
 
-> Stable release: **Batoi UIF 4.0.0**. The 3.1-compatible facade remains available.
+> Stable release: **Batoi UIF 4.1.0**. The 3.1-compatible facade remains available.
 
 ## UIF 4 selective runtime
 
@@ -346,6 +346,8 @@ Action chains can express multi-step interactions without inline scripts:
 ```
 
 `BatoiUIF.autoStart()` hydrates `[data-uif-icon]` placeholders into inline SVG. Icons use `currentColor`, the `.uif-icon` CSS primitive, and no icon font or third-party runtime package. Use `data-uif-icon-title` when an icon itself needs an accessible name.
+
+The [Icon Gallery](examples/icon-gallery/) shows **2,000 distinct SVG drawings**: 967 built-in drawings and 1,033 optional previews across 32 usage and industry packs. It ranks exact names and aliases, offers category, pack and status filters, and shows 48 results per page. Preview packs do not change the built-in registry or auto-load in existing apps. See [the icon usage guide](docs/layout-and-components.md#svg-icons-and-preview-packs) for loading a subset and using the copy examples.
 
 Multi-series charts use a compact `values` contract:
 

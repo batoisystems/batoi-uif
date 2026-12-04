@@ -45,7 +45,7 @@ import {
 } from "./chunk-OGQKMYVO.js";
 import {
   initAccordion
-} from "./chunk-RMBMSIL6.js";
+} from "./chunk-T55GNJP3.js";
 import {
   initButton
 } from "./chunk-URS7SYEB.js";

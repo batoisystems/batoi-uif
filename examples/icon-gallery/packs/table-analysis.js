@@ -1,0 +1,41 @@
+import { definePack } from './define.js';
+
+const pack = definePack('table-analysis', 'Table and register analysis', 'Usage', 'core-ui', ['data grid', 'register', 'data analysis'], {
+  'column-resize': ['M3 4h18v16H3zM9 4v16m6-16v16M9 12H5m2-2-2 2 2 2m8-2h4m-2-2 2 2-2 2', ['resize divider', 'adjust width']],
+  'column-width-reset': ['M3 5h18M5 9v10m14-10v10M8 14h8m-6-2-2 2 2 2m4-4 2 2-2 2', ['reset widths']],
+  'row-stripes': ['M3 4h18v16H3zM3 9h18M3 14h18M6 11.5h12m-12 5h12', ['zebra stripes', 'alternating rows']],
+  'header-freeze': ['M3 4h18v16H3zM3 9h18M8 6.5h8m-4 5v6m-2-5 4 4m0-4-4 4', ['sticky header']],
+  'column-freeze': 'M3 4h18v16H3zM9 4v16m-3-12v8m8-4h4m-2-2v4m-1.5-3.5 3 3m0-3-3 3',
+  'table-density': 'M3 4h18v16H3zM3 12h18M8 7h8m-8 8h5m-5 2.5h8',
+  'row-height': 'M4 4h16M4 20h16m-8-13v10m-2-8 2-2 2 2m-4 6 2 2 2-2M4 10h2m12 4h2',
+  'column-reorder': 'M3 6h6v13H3zM15 6h6v13h-6zM7 9h10m-2-2 2 2-2 2m2 4H7m2-2-2 2 2 2',
+  'column-group': 'M3 4h10v4H3zM15 4h6v4h-6zM3 11h5v9H3zM8 11h5v9H8zM15 11h6v9h-6z',
+  'column-visibility': 'M3 4h18v16H3zM8 4v16m4-8s2-3 4.5-3 4.5 3 4.5 3-2 3-4.5 3-4.5-3-4.5-3Zm4.5 0h.1',
+  'filter-stack': ['M3 4h18l-7 7v4l-4 2v-6zM5 19h14m-11 3h8', ['multi-filter', 'filter chips']],
+  'filter-clear': 'M3 4h18l-7 7v3m-4 4v-7L3 4m12 12 5 5m0-5-5 5',
+  'sort-multi': 'M4 4v14m-2-3 2 3 2-3M9 5h12m-12 5h9m-9 5h6m-6 5h3',
+  'sort-clear': 'M6 4v14m-3-3 3 3 3-3m5-10h7m-7 5h5m-5 5 5 5m0-5-5 5',
+  'row-expand': 'M3 5h18v14H3zM3 10h18M8 13l4 4 4-4',
+  'row-collapse': 'M3 6h18v13H3zM3 14h18M8 11l4-4 4 4',
+  'row-group': 'M4 4H2v16h2m3-15h14v4H7zm0 5.5h14v4H7zm0 5.5h14v4H7z',
+  'row-pin': 'M3 5h18v15H3zM3 10h18M3 15h18m-9-8v9m-2-7h4m-3-3h2',
+  'cell-merge': 'M3 5h18v14H3zM12 5v3m0 8v3M5 12h4m-2-2 2 2-2 2m12-2h-4m2-2-2 2 2 2',
+  'cell-split': 'M3 5h18v14H3zM12 5v14m-3-7H5m2-2-2 2 2 2m8-2h4m-2-2 2 2-2 2',
+  'cell-validation': 'M3 5h18v14H3zM3 10h18M12 5v5m-5 5 2 2 5-5',
+  'cell-note': 'M3 5h18v14H3zM3 10h18M10 5v14m7-3 4-4m-4 4v-4h4',
+  'cell-range': 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16m6-16v16M6 7h12v10H6z',
+  'column-aggregate': 'M3 4h18v16H3zM9 4v16m9-11h-5l3 3-3 3h5',
+  'selection-invert': 'M3 4h8v7H3zm10 9h8v7h-8zM6 7.5h2m9 9h2m-6-11 4-2 4 2m-4-2v6M3 19l4 2 4-2m-4 2v-6',
+  'row-compare': 'M3 4h18v5H3zm0 11h18v5H3zm5-5v4m8-4v4m-2-2h-4',
+  'record-drilldown': 'M3 4h18v16H3zM3 9h18M9 9v11m6-8v5m-2-2 2 2 2-2',
+  'table-summary': 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v10m-3 3h11',
+  'table-export-selection': 'M3 4h13v14H3zM3 8h13M7 4v14m2-6h7m3 1v7m-3-3 3 3 3-3',
+  'table-restore-layout': 'M3 5h18v14H3zM3 10h18M8 5v14m5-5a3 3 0 1 0 2-2m-3-1v4h4',
+  'row-indent': 'M4 5h16m-11 5h11m-11 5h11M4 20h16m-17-7h4m-2-2 2 2-2 2',
+  'row-outdent': 'M4 5h16m-11 5h11m-11 5h11M4 20h16m3-7H3m2-2-2 2 2 2',
+  'table-transpose': 'M3 4h16v16H3zM3 9h16M8 4v16m3-8 4 4m-4 0h4v-4m2 1 4-4m-4 0h4v4',
+  'data-grid-edit': 'M3 4h16v7M3 9h16M8 4v16H3V4m5 16h9m-4-3 6-6 3 3-6 6h-3z',
+});
+
+export const { icons } = pack;
+export default pack;

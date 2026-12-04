@@ -319,3 +319,57 @@ Server-render meaningful HTML first. UIF should enhance it without making the co
 Use `hidden` on inactive dialogs and non-active carousel slides in server output when possible. The component initializer will synchronize runtime state after load and after RAD partial rehydration.
 
 Keep AI and MCP actions server-mediated. Browser-side components can render approval cards, launchers, progress, and results, but privileged tool execution stays in governed backend code.
+## SVG icons and preview packs
+
+Use the [Icon Gallery](../examples/icon-gallery/) to search by name, alias, or
+workflow term. Use **Pack** to browse usage and industry collections, and
+**Status** to separate built-in icons from preview artwork. The URL preserves the
+search, filters, and page. Open **Usage and copy options** to copy a name,
+declarative HTML, JavaScript, CSS, or self-contained SVG.
+Use **Preview size** to compare artwork at 16, 20, or 24 pixels.
+
+The gallery has **2,000 distinct SVG drawings**: 967 built-in drawings and
+1,033 optional previews across 32 usage and industry packs. It groups built-in
+entries with exact matching SVG artwork into one card and lists alternate names.
+Existing import, rendering, and declarative names continue to work. Preview packs live in
+`examples/icon-gallery/packs/` and are not bundled into UIF’s default registry.
+They are ready to try in examples; names and artwork may change before promotion.
+Choose the individual pack, not the gallery aggregate.
+
+For native HTML alongside the browser distribution, copy the selected pack
+module, `define.js`, and `motifs.js` into a local `packs/` directory, and register only the
+intended icon before starting UIF:
+
+```html
+<link rel="stylesheet" href="./dist/uif.css">
+<span data-uif-icon="extension-permission" aria-hidden="true"></span>
+<span>Review extension permissions</span>
+<script type="module">
+  import { autoStart, registerIcon } from './dist/uif.esm.js';
+  import { icons } from './packs/platform-devices.js';
+  const name = 'extension-permission';
+  registerIcon(name, icons[name].body, icons[name].viewBox);
+  autoStart();
+</script>
+```
+
+For npm consumers, the gallery’s JS copy option uses
+`createIconRenderer({ name: definition })` from `@batoi/uif-icons/runtime` with the
+actual icon name as the object key. Call the renderer’s `mount(root)` with your
+app root. Use only source-controlled definitions; do not register SVG strings
+from arbitrary user or model output. Keep controls labeled with text or an
+accessible name rather than relying on the artwork alone.
+
+Many preview drawings use a larger subject and a smaller qualifier, such as a
+browser window and a key for `extension-permission`. Use the more specific
+drawing only when both meanings help users understand the action. At 16 px,
+prefer an uncomplicated glyph or retain the adjacent label, particularly for
+unfamiliar industry terms.
+
+See the [table register](../examples/table-scenarios/#local) and
+[browser extension example](../examples/browser-extension/) for selected-pack
+registration. Existing Batoi and UIF marks are discoverable under the
+**Batoi marks** pack filter. Product names and marks do not imply permission for
+third-party use. See the [Batoi media library](https://www.batoi.com/company/media/corporate-logo)
+and [Batoi logo-use policy](https://www.batoi.com/company/ip-policy) for approved
+sources and usage conditions; additional marks require documented authorization.

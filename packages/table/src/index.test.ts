@@ -2,6 +2,99 @@ import { describe, expect, it, vi } from 'vitest';
 import { filterElements, filterTable, goToPage, initDeclarativeFilters, initScopedTable, initTable, loadRemoteTable, selectedRows, setTableState, sortTable } from './index.js';
 
 describe('table', () => {
+  it('resizes with the keyboard without sorting, and resets and removes generated widths', () => {
+    document.body.innerHTML = `
+      <button data-uif-table-reset="#resizable">Reset</button>
+      <table id="resizable" data-uif-resizable="true" style="width: 90%">
+        <thead><tr><th data-uif-sort="name">Name</th><th>Role</th></tr></thead>
+        <tbody><tr><td>Beta</td><td>Editor</td></tr><tr><td>Alpha</td><td>Author</td></tr></tbody>
+      </table>`;
+    const table = document.querySelector('table')!;
+    table.querySelectorAll('th').forEach((cell) => {
+      vi.spyOn(cell, 'getBoundingClientRect').mockReturnValue({ width: 100 } as DOMRect);
+    });
+    const controller = initTable(table);
+    const handle = table.querySelector<HTMLElement>('[role="separator"]')!;
+    expect(handle.getAttribute('aria-label')).toBe('Resize Name');
+    handle.click();
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(table.querySelector('col')?.style.width).toBe('108px');
+    expect(handle.getAttribute('aria-valuenow')).toBe('108');
+    expect(table.tBodies[0].rows[0].textContent).toBe('BetaEditor');
+    expect(table.querySelector('th')?.getAttribute('aria-sort')).toBe('none');
+    document.querySelector('button')!.click();
+    expect(table.querySelector('colgroup')).toBeNull();
+    expect(table.style.width).toBe('90%');
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(table.querySelector('col')?.style.width).toBe('48px');
+    controller.destroy();
+    expect(table.querySelector('[role="separator"]')).toBeNull();
+    expect(table.style.width).toBe('90%');
+  });
+
+  it.each(['stack', 'priority'])('does not resize a %s table', (mode) => {
+    const table = document.createElement('table');
+    table.dataset.uifResizable = 'true';
+    table.dataset.uifResponsive = mode;
+    table.innerHTML = '<thead><tr><th>Name</th></tr></thead>';
+    const controller = initTable(table);
+    expect(table.querySelector('[role="separator"]')).toBeNull();
+    controller.destroy();
+  });
+
+  it('skips resizing when a header can be hidden at a breakpoint', () => {
+    const table = document.createElement('table');
+    table.dataset.uifResizable = 'true';
+    table.innerHTML = '<thead><tr><th data-uif-priority="3">Name</th></tr></thead>';
+    const controller = initTable(table);
+    expect(table.querySelector('[role="separator"]')).toBeNull();
+    controller.destroy();
+  });
+
+  it('restores the same table, controls, focus and authored button state on dialog close and destroy', () => {
+    const proto = HTMLDialogElement.prototype;
+    const show = Object.getOwnPropertyDescriptor(proto, 'showModal');
+    const close = Object.getOwnPropertyDescriptor(proto, 'close');
+    Object.defineProperty(proto, 'showModal', { configurable: true, value(this: HTMLDialogElement) { this.open = true; } });
+    Object.defineProperty(proto, 'close', { configurable: true, value(this: HTMLDialogElement) { this.open = false; } });
+    try {
+      document.body.innerHTML = `
+        <main><section data-uif-table-view aria-label="Accounts">
+          <button type="button" data-uif-table-expand aria-label="Expand" disabled></button>
+          <input data-uif-table-filter="#accounts">
+          <table id="accounts"><tbody><tr><td>Sample</td></tr></tbody></table>
+        </section><p>After table</p></main>`;
+      const root = document.querySelector('main')!;
+      const view = root.querySelector('section')!;
+      const table = view.querySelector('table')!;
+      const button = view.querySelector('button')!;
+      const filter = view.querySelector('input')!;
+      const controller = initScopedTable(table, root);
+      button.click();
+      const dialog = root.querySelector('dialog')!;
+      expect(dialog.open).toBe(true);
+      expect(dialog.getAttribute('aria-label')).toBe('Accounts');
+      expect(dialog.querySelector('table')).toBe(table);
+      expect(button.getAttribute('aria-label')).toBe('Restore table');
+      filter.value = 'Sample';
+      dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+      expect(root.firstElementChild).toBe(view);
+      expect(filter.value).toBe('Sample');
+      expect(document.activeElement).toBe(button);
+      button.click();
+      controller.destroy();
+      expect(root.querySelector('dialog')).toBeNull();
+      expect(root.firstElementChild).toBe(view);
+      expect(button.disabled).toBe(true);
+      expect(button.getAttribute('aria-label')).toBe('Expand');
+    } finally {
+      if (show) Object.defineProperty(proto, 'showModal', show);
+      else Reflect.deleteProperty(proto, 'showModal');
+      if (close) Object.defineProperty(proto, 'close', close);
+      else Reflect.deleteProperty(proto, 'close');
+    }
+  });
+
   it('retires row handlers before remount and preserves header semantics', () => {
     document.body.innerHTML = '<table><thead><tr><th data-uif-sort="name">Name</th></tr></thead><tbody><tr><td><button data-uif-row-action="edit">Edit</button></td></tr></tbody></table>';
     const table = document.querySelector('table')!;

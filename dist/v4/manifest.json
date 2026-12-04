@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contractVersion": 4,
-  "frameworkVersion": "4.0.0",
+  "frameworkVersion": "4.1.0",
   "compression": {
     "gzipLevel": 6,
     "brotliQuality": 11,
@@ -9,34 +9,34 @@
   },
   "artifacts": {
     "essential.js": {
-      "bytes": 25149,
-      "gzip": 8435,
-      "brotli": 7542,
-      "integrity": "sha384-QcHce6Y1GZT7JPlRaifm7tdDll25pJWie4pJum8aj+rCBQGjD5ijxsv0wShGUhjQ"
+      "bytes": 25870,
+      "gzip": 8662,
+      "brotli": 7734,
+      "integrity": "sha384-MF0Y4L4VcX5iXBpVXb1JjTXkgRgdf8TrURFGoseN6j1y4qzVMxPkXWhxxiIFyYxy"
     },
     "web.js": {
-      "bytes": 31958,
-      "gzip": 10160,
-      "brotli": 9083,
-      "integrity": "sha384-y3U/tUUUJ6TXAVxp/2/rB7WyFm3hCY20xfOrmk5iIZqiz2UQc4tuSSddmAR1mu/s"
+      "bytes": 32676,
+      "gzip": 10397,
+      "brotli": 9269,
+      "integrity": "sha384-bhldN8ZFH3oHszNmTvz1bzUDbZ6LKLYC+W3frb47/UrqVfn/wHjvsMh1mCLdPWPr"
     },
     "rad.js": {
-      "bytes": 66803,
-      "gzip": 20405,
-      "brotli": 18144,
-      "integrity": "sha384-3NwQqgrFx319mXtdSN+EzjQkSXYwMnZdwF6y+vAUWd18cXEivvSmJooyStEjWtLU"
+      "bytes": 72101,
+      "gzip": 22212,
+      "brotli": 19736,
+      "integrity": "sha384-/vVJ2LXbpTAHn9WHznlBbVSuz/lO1XLo+Qndim+C5vk3OW9Pqc2nHMinqx/h7BfM"
     },
     "mobile.js": {
-      "bytes": 28517,
-      "gzip": 9237,
-      "brotli": 8232,
-      "integrity": "sha384-QNLmtlQCFLFt1iFNvVEcN/ZaRXbhQgHvtU64Z71yr4uQV07VMlQi6IO4G78vGmwh"
+      "bytes": 29235,
+      "gzip": 9468,
+      "brotli": 8424,
+      "integrity": "sha384-Cma23aIFie26igBkepBSzh8OWsLzqIwqQn2/2croFvPxlj+UK+NW5jKc165gaejo"
     },
     "desktop.js": {
-      "bytes": 32580,
-      "gzip": 10386,
-      "brotli": 9259,
-      "integrity": "sha384-BTCKuC7vjZ73kNnzqRskqvn0NSqmj+Rh5Xt9KBkwIy/xq6BIVdkQExwr69Ko1uAW"
+      "bytes": 33298,
+      "gzip": 10627,
+      "brotli": 9450,
+      "integrity": "sha384-jMdxdbFlmdbCRuwRKnu+eB7nrFqe7ng4ePhOWORBxpnjQieWHS1XBooY4VmCQl4Z"
     },
     "foundation.css": {
       "bytes": 26657,
@@ -45,40 +45,40 @@
       "integrity": "sha384-OP5u4euEZ3PdnpoCswQWJBkD6cCSCFvLqzukBl9UUn/LRBdrgKuS775Dpzv+tipg"
     },
     "essential.css": {
-      "bytes": 33650,
-      "gzip": 6996,
-      "brotli": 6013,
-      "integrity": "sha384-a/SL0ZSsdVkFEKBEAfViEafYuTNqmio9uz9jQsh48AeuSoAqXqRSj6ZnP5rMzIU5"
+      "bytes": 34130,
+      "gzip": 7106,
+      "brotli": 6089,
+      "integrity": "sha384-F7lBMYuNEqIx2BIAhm7ZmjD+/oyGBfZTw9GyXeoOckvU0UpqLT+EXKawpW8XXcqD"
     },
     "web.css": {
-      "bytes": 45639,
-      "gzip": 8616,
-      "brotli": 7411,
-      "integrity": "sha384-5MVoCd5Y5LeIm9++I2TbgVP6bIlCkT/AiZ2UYuvgulLNTh0TLAL9HPDHP/Utc+h7"
+      "bytes": 46119,
+      "gzip": 8725,
+      "brotli": 7526,
+      "integrity": "sha384-c0DLFZdecinS5mnBy7YijNYIGusOpuYKWxjxAvdtrIdZkYQ+xcwRPjQ/u1l8bgsq"
     },
     "rad.css": {
-      "bytes": 50300,
-      "gzip": 9248,
-      "brotli": 8009,
-      "integrity": "sha384-eh23sxBWc9trNxa1nIDe7ybzhvbINCh5WuN8UJhZbDsRk4cBFSjpWrV1pOs5Z9KI"
+      "bytes": 52489,
+      "gzip": 9748,
+      "brotli": 8403,
+      "integrity": "sha384-imH+XjYuW+ZE16uUNZKWU5ebmq67wv16SqsQCWNKVWD6EGXcVAAl5jigXm3/i/Z2"
     },
     "mobile.css": {
-      "bytes": 45656,
-      "gzip": 8637,
-      "brotli": 7453,
-      "integrity": "sha384-NVTQXCC6TfoYDzsa46oOnzztTuI8uWqiAPhiyY9CSiw5V4FeSk2d3kPIkl+ChKke"
+      "bytes": 46136,
+      "gzip": 8747,
+      "brotli": 7548,
+      "integrity": "sha384-xHbnLVbeTNqU3sWj1WvrSYWEN0HKK3epG1dFmdmJO4Tv0+rkSsub1xLCRUF/c1al"
     },
     "desktop.css": {
-      "bytes": 54559,
-      "gzip": 9548,
-      "brotli": 8268,
-      "integrity": "sha384-I802dje6BS0KKfWVoTXkArNJvftWlZMiNc1sL3at/TC+pbcoROuFFWv3XoiJVWuH"
+      "bytes": 55039,
+      "gzip": 9685,
+      "brotli": 8337,
+      "integrity": "sha384-V6LX4pimtvwuEVREz7zk3d/FbsdxedBnyMxK0CpDP4bpx40Aye24SpSFxlqW2Bsh"
     },
     "full.css": {
-      "bytes": 93102,
-      "gzip": 15308,
-      "brotli": 12966,
-      "integrity": "sha384-FZR3CcVaoX/CpeG4kCrISJ4kljC3rdlmyJYQLMZPQGF+k0syhZ3/Vg9hwZ5wu3a/"
+      "bytes": 95291,
+      "gzip": 15796,
+      "brotli": 13358,
+      "integrity": "sha384-+xwOx2mh8awhSZ/rb0NPDNcIyrhcMHX0zoYJz/lPBwV5W/TWCV8MkIPtANGXOgea"
     }
   },
   "consumers": {
@@ -114,9 +114,9 @@
       "css": "essential.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 8435,
-        "css": 6996,
-        "total": 15431
+        "javascript": 8662,
+        "css": 7106,
+        "total": 15768
       }
     },
     "web": {
@@ -157,9 +157,9 @@
       "css": "web.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 10160,
-        "css": 8616,
-        "total": 18776
+        "javascript": 10397,
+        "css": 8725,
+        "total": 19122
       }
     },
     "rad": {
@@ -193,7 +193,8 @@
         "packages/profiles/src/v4/rad.ts",
         "packages/profiles/src/web-components.ts",
         "packages/rad-adapter/src/index.ts",
-        "packages/table/src/index.ts"
+        "packages/table/src/index.ts",
+        "packages/table/src/presentation.ts"
       ],
       "styles": [
         "foundation",
@@ -206,9 +207,9 @@
       "css": "rad.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 20405,
-        "css": 9248,
-        "total": 29653
+        "javascript": 22212,
+        "css": 9748,
+        "total": 31960
       }
     },
     "mobile": {
@@ -247,9 +248,9 @@
       "css": "mobile.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 9237,
-        "css": 8637,
-        "total": 17874
+        "javascript": 9468,
+        "css": 8747,
+        "total": 18215
       }
     },
     "desktop": {
@@ -293,9 +294,9 @@
       "css": "desktop.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 10386,
-        "css": 9548,
-        "total": 19934
+        "javascript": 10627,
+        "css": 9685,
+        "total": 20312
       }
     }
   },

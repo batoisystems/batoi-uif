@@ -1,5 +1,6 @@
 import { isSafeURL, safeQuerySelector, setTrustedHTML } from '@batoi/uif-dom';
 import { cancelRequest, request } from '@batoi/uif-net';
+import { mountColumnResize, mountTableView } from './presentation.js';
 
 export interface TableOptions {
   filterInput?: HTMLInputElement | null;
@@ -540,6 +541,8 @@ function mountTable(table: HTMLTableElement, options: TableOptions, root?: Docum
   const listenerOptions = { signal: listenerController.signal };
   table.dataset.uifState = table.dataset.uifState || 'idle';
   applyResponsiveColumns(table);
+  const resize = mountColumnResize(table, listenerController.signal);
+  const destroyView = mountTableView(table, controlRoot(table), listenerController.signal);
   table.querySelectorAll<HTMLTableCellElement>('th[data-uif-sort]').forEach((header, index) => {
     header.tabIndex = 0;
     // Keep native columnheader semantics for aria-sort and reading order.
@@ -592,7 +595,10 @@ function mountTable(table: HTMLTableElement, options: TableOptions, root?: Docum
     }, listenerOptions);
   });
   controlRoot(table).querySelectorAll<HTMLElement>(`[data-uif-table-reset="#${cssEscape(table.id)}"]`).forEach((resetEl) => {
-    resetEl.addEventListener('click', () => resetTable(table, options), listenerOptions);
+    resetEl.addEventListener('click', () => {
+      resize.reset();
+      resetTable(table, options);
+    }, listenerOptions);
   }, listenerOptions);
   table.addEventListener('keydown', (event) => {
     const cell = event.target instanceof HTMLElement ? event.target.closest<HTMLTableCellElement>('td,th') : null;
@@ -653,6 +659,8 @@ function mountTable(table: HTMLTableElement, options: TableOptions, root?: Docum
     },
     destroy() {
       listenerController.abort();
+      resize.destroy();
+      destroyView();
       const key = tableRequestKeys.get(table);
       if (key) cancelRequest(key);
       tableRequestKeys.delete(table);

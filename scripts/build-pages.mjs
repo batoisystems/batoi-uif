@@ -17,6 +17,10 @@ const copy = (source, destination) => cpSync(join(root, source), join(output, de
   filter: (path) => !path.split(sep).some((part) => ['node_modules', '.git', 'specs', '.DS_Store'].includes(part) || part === '.env' || part.startsWith('.env.')),
 });
 for (const path of ['dist', 'docs', 'examples']) copy(path, path);
+// Legacy examples load the CSS workspace entry and its relative CSS imports.
+for (const name of readdirSync(join(root, 'packages/css')).filter((name) => name.endsWith('.css'))) {
+  copy(`packages/css/${name}`, `packages/css/${name}`);
+}
 for (const name of readdirSync(join(root, 'packages'))) {
   if (existsSync(join(root, 'packages', name, 'dist'))) copy(`packages/${name}/dist`, `packages/${name}/dist`);
 }

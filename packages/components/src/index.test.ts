@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { closeOverlay, getOverlayStack } from '@batoi/uif-overlays';
 import { destroyComponent, initAll, showToast } from './index.js';
+import { initAccordion } from './controls/accordion.js';
 
 afterEach(async () => {
   vi.useRealTimers();
@@ -13,6 +14,72 @@ afterEach(async () => {
 });
 
 describe('components', () => {
+  it('animates accordion toggles and ignores canceled animations after reversal', async () => {
+    const root = document.createElement('section');
+    root.innerHTML = '<button data-uif-role="trigger">Notes</button><div data-uif-role="panel" style="height: 42px"><a href="#notes">Read notes</a></div>';
+    document.body.append(root);
+    const trigger = root.querySelector('button')!;
+    const panel = root.querySelector('div')!;
+    const animations: Array<{ finish(): void; cancel(): void }> = [];
+    panel.animate = vi.fn(() => {
+      let finish!: () => void;
+      let reject!: () => void;
+      const finished = new Promise<void>((resolve, fail) => { finish = resolve; reject = fail; });
+      const cancel = vi.fn(reject);
+      animations.push({ finish, cancel });
+      return { finished, cancel } as unknown as Animation;
+    });
+    const controller = initAccordion(root);
+    expect(panel.hidden).toBe(true);
+    expect(panel.animate).not.toHaveBeenCalled();
+    expect(trigger.getAttribute('aria-controls')).toBe(panel.id);
+
+    trigger.click();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(panel.hidden).toBe(false);
+    expect(panel.animate).toHaveBeenLastCalledWith(
+      [{ height: '0px', overflow: 'hidden' }, { height: '42px', overflow: 'hidden' }],
+      { duration: 180, easing: 'ease-in-out' },
+    );
+    panel.querySelector('a')!.focus();
+    trigger.click();
+    expect(document.activeElement).toBe(trigger);
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute('inert')).toBe(true);
+    expect(animations[0].cancel).toHaveBeenCalled();
+    trigger.click();
+    expect(animations[1].cancel).toHaveBeenCalled();
+    await Promise.resolve();
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute('inert')).toBe(false);
+
+    trigger.click();
+    animations[3].finish();
+    await Promise.resolve();
+    expect(panel.hidden).toBe(true);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    trigger.click();
+    controller.destroy();
+    expect(animations[4].cancel).toHaveBeenCalled();
+    expect(panel.hidden).toBe(false);
+  });
+
+  it('toggles an accordion immediately with reduced motion', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const root = document.createElement('section');
+    root.innerHTML = '<button data-uif-role="trigger">Notes</button><div data-uif-role="panel">Details</div>';
+    const trigger = root.querySelector('button')!;
+    const panel = root.querySelector('div')!;
+    panel.animate = vi.fn();
+    const controller = initAccordion(root);
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
+    expect(panel.hidden).toBe(false);
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', cancelable: true }));
+    expect(panel.hidden).toBe(true);
+    expect(panel.animate).not.toHaveBeenCalled();
+    controller.destroy();
+  });
+
   it('initializes tabs with aria state', () => {
     document.body.innerHTML = `
       <div data-uif="tabs">

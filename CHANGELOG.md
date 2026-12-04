@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0
+
+- Add 2,000 distinct drawings to the icon gallery: 967 built-in drawings and 1,033 optional previews in 32 packs. Rank exact names and aliases, add filters and shareable pagination, and defer copy controls until requested. Existing icon registrations and default bundle loading are unchanged; unapproved Batoi product marks remain pending.
+- Add opt-in zebra striping, an expandable table view with keyboard/focus restoration, and pointer and keyboard column resizing.
+- Add configurable auto-slide to the image slider generator and complete the Multi-image Slider and Typed Text copy snippets, with guidance for theme and CMS integrations.
+- Animate accordion expansion and collapse with a state-aware chevron and a reduced-motion fallback.
+- Improve responsive spacing in the browser-extension example and document selected icon packs in the examples and usage guide.
+
 ## 4.0.0
 
 - Release the implemented UIF 4 runtime as stable at the owner's direction, with Batoi testing-team acceptance deferred until later. This does not claim that all enhancement-plan tasks are complete.

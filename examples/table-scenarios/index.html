@@ -22,6 +22,7 @@
 
       .table-card {
         display: grid;
+        min-width: 0;
         gap: 1rem;
         padding: 1rem;
         border: 1px solid #dfe5ed;
@@ -68,7 +69,7 @@
         border: 1px solid #e2e8f0;
         border-radius: 0.5rem;
         background: #fff;
-        overflow: hidden;
+        overflow: auto;
       }
 
       .table-shell .uif-table th {
@@ -183,12 +184,12 @@
         </nav>
 
         <section class="table-grid">
-          <article id="local" class="table-card">
+          <article id="local" class="table-card" data-uif-table-view aria-labelledby="local-accounts-heading">
             <div class="table-card-head">
               <div>
                 <div class="example-eyebrow">Scenario 1</div>
-                <h2>Local account register</h2>
-                <p>Client-side search, column filters, typed sorting, reset, and responsive cell labels for small-to-medium lists.</p>
+                <h2 id="local-accounts-heading">Local account register</h2>
+                <p>Search, filter, or sort this striped table. Drag column dividers, or focus a divider and use the arrow keys.</p>
               </div>
               <span class="uif-badge uif-badge-info">Local mode</span>
             </div>
@@ -196,10 +197,14 @@
               <label class="uif-field"><span>Search</span><input class="uif-input" type="search" placeholder="Search accounts" data-uif-table-filter="#local-accounts"></label>
               <label class="uif-field"><span>Status</span><select class="uif-input" data-uif-table-filter="#local-accounts" data-uif-filter-column="status" data-uif-filter-op="equals"><option value="">All statuses</option><option value="active">Active</option><option value="review">Review</option><option value="paused">Paused</option></select></label>
               <label class="uif-field"><span>Minimum ARR</span><input class="uif-input" type="number" min="0" step="1000" placeholder="50000" data-uif-table-filter="#local-accounts" data-uif-filter-column="arr" data-uif-filter-op="min"></label>
-              <button class="uif-btn uif-btn-secondary" type="button" data-uif-table-reset="#local-accounts">Reset</button>
+              <button class="uif-btn uif-btn-secondary" type="button" data-uif-table-reset="#local-accounts"><span data-uif-icon="column-width-reset" aria-hidden="true"></span> Reset</button>
+              <button class="uif-btn uif-btn-secondary" type="button" data-uif-table-expand aria-label="Expand table" disabled>
+                <span class="uif-table-expand-icon" data-uif-icon="maximize2" aria-hidden="true"></span>
+                <span class="uif-table-restore-icon" data-uif-icon="minimize2" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="table-shell uif-table-wrap">
-              <table id="local-accounts" class="uif-table" data-uif="table" data-uif-mode="local" data-uif-responsive="stack">
+              <table id="local-accounts" class="uif-table" data-uif="table" data-uif-mode="local" data-uif-responsive="scroll" data-uif-striped="true" data-uif-resizable="true">
                 <caption class="uif-sr-only">Local accounts with sortable typed columns</caption>
                 <thead>
                   <tr>
@@ -207,7 +212,7 @@
                     <th data-uif-sort="arr" data-uif-type="currency" data-uif-label="ARR" data-uif-align="end" data-uif-priority="2">ARR</th>
                     <th data-uif-sort="renewal" data-uif-type="date" data-uif-label="Renewal" data-uif-priority="3">Renewal</th>
                     <th data-uif-sort="status" data-uif-label="Status" data-uif-priority="1">Status</th>
-                    <th data-uif-label="Owner" data-uif-hide="md">Owner</th>
+                    <th data-uif-label="Owner">Owner</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -358,7 +363,10 @@
     </main>
 
     <script type="module">
-      import { autoStart, mountIcons } from '../../dist/uif.esm.js';
+      import { autoStart, mountIcons, registerIcon } from '../../dist/uif.esm.js';
+      import { icons as tableIcons } from '../icon-gallery/packs/table-analysis.js';
+
+      registerIcon('column-width-reset', tableIcons['column-width-reset'].body);
 
       const remoteRows = [
         { id: 'acct-1', account: 'Metro Finance', arr: '$42,000', status: 'review', owner: 'Asha' },

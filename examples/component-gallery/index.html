@@ -383,13 +383,16 @@
                     </div>
                   </section>
                 </div>
-                <pre><code>&lt;section class="uif-carousel" data-uif="carousel" data-uif-items-per-slide="2" data-uif-step="1" data-uif-autoplay="true" data-uif-interval="5000" tabindex="0"&gt;
-  &lt;article class="uif-carousel-slide" data-uif-role="slide" data-uif-state="active"&gt;...&lt;/article&gt;
-  &lt;button data-uif-action="previous"&gt;Previous&lt;/button&gt;
-  &lt;button data-uif-action="next"&gt;Next&lt;/button&gt;
-  &lt;button data-uif-action="toggle-autoplay"&gt;Pause slides&lt;/button&gt;
-  &lt;button data-uif-slide-to="0"&gt;&lt;/button&gt;
-&lt;/section&gt;</code></pre>
+                <p class="uif-text-sm">
+                  Copy includes the stylesheet, all slides and controls, and module startup.
+                  In Batoi Press, put the stylesheet in the theme head, the slider HTML in
+                  the page, and the module script in the theme footer, once per page.
+                  Do not load a second UIF version if the theme already initializes UIF;
+                  reuse its assets and refresh the existing app after dynamic insertion.
+                  Replace sample images with your media URLs if your policy blocks data images.
+                  See <a href="../../docs/carousel.md">carousel integration guidance</a>.
+                </p>
+                <pre><code>Enable JavaScript to generate the complete integration snippet from the live example.</code></pre>
               </article>
 
               <article id="typed-text" class="uif-card component-card">
@@ -405,7 +408,7 @@
                   <button class="component-copy" type="button" data-copy-component>Copy</button>
                 </div>
                 <div class="component-demo">
-                  <p class="uif-typed-text-example">
+                  <p>
                     Build interfaces that are
                     <strong
                       data-uif="typed-text"
@@ -413,11 +416,22 @@
                       data-uif-type-speed="55"
                       data-uif-delete-speed="30"
                       data-uif-pause="1200"
+                      data-uif-start-delay="0"
+                      data-uif-loop="true"
                       >server-rendered.</strong
                     >
                   </p>
                 </div>
-                <pre><code>Typed text example</code></pre>
+                <p class="uif-text-sm">
+                  Copy includes the complete markup, stylesheet and module startup.
+                  Load assets once through your theme: stylesheet in the head, text in
+                  the page, and startup in the footer. Reuse existing UIF initialization
+                  rather than loading another version. If the CMS strips scripts, use
+                  the theme's approved asset mechanism; do not disable sanitization.
+                  Reduced-motion preferences show the first phrase without animation.
+                  See <a href="../../docs/data-uif-registry.md#typed-text">Typed Text options</a>.
+                </p>
+                <pre><code>Enable JavaScript to generate the complete integration snippet from the live example.</code></pre>
               </article>
 
               <article id="testimonial-slider" class="uif-card component-card">
@@ -879,7 +893,7 @@
 &lt;/button&gt;</code></pre>
               </article>
 
-              <article class="uif-card component-card">
+              <article id="component-accordion" class="uif-card component-card">
                 <div class="component-card-head">
                   <div>
                     <div class="example-eyebrow">Feedback</div>
@@ -890,12 +904,14 @@
                 </div>
                 <div class="component-demo">
                   <section class="component-accordion" data-uif="accordion">
-                    <button data-uif-role="trigger">Deployment notes</button>
-                    <div data-uif-role="panel">All changes are reversible and audited.</div>
+                    <button class="uif-accordion-trigger" type="button" data-uif-role="trigger">Deployment notes</button>
+                    <div data-uif-role="panel">
+                      <div class="component-accordion-content">All changes are reversible and audited.</div>
+                    </div>
                   </section>
                 </div>
                 <pre><code>&lt;section data-uif="accordion"&gt;
-  &lt;button data-uif-role="trigger"&gt;Details&lt;/button&gt;
+  &lt;button class="uif-accordion-trigger" type="button" data-uif-role="trigger"&gt;Details&lt;/button&gt;
   &lt;div data-uif-role="panel"&gt;Content&lt;/div&gt;
 &lt;/section&gt;</code></pre>
               </article>
@@ -2243,7 +2259,7 @@
                   <div>
                     <div class="example-eyebrow">Generator</div>
                     <h2>Image Slider Generator</h2>
-                    <p>Generate single- or multi-image carousel markup and choose the step size.</p>
+                    <p>Generate single- or multi-image carousel markup with optional auto-slide and a custom duration.</p>
                   </div>
                   <button class="component-copy" type="button" data-copy-component>Copy</button>
                 </div>
@@ -2272,6 +2288,23 @@
                         min="1"
                         max="4"
                         value="1"
+                    /></label>
+                    <label class="uif-field"
+                      >Auto-slide<select class="uif-input" name="autoplay">
+                        <option value="false">Off</option>
+                        <option value="true">On</option>
+                      </select></label
+                    >
+                    <label class="uif-field"
+                      >Auto-slide duration (ms)<input
+                        class="uif-input"
+                        name="interval"
+                        type="number"
+                        min="1000"
+                        max="60000"
+                        step="100"
+                        value="5000"
+                        disabled
                     /></label>
                   </div>
                   <pre class="component-generator-output" aria-live="polite"></pre>
@@ -2385,7 +2418,23 @@
         cards.forEach((card) => {
           const demo = card.querySelector('.component-demo');
           const code = card.querySelector('pre code');
-          if (demo && code) code.textContent = demo.innerHTML.trim();
+          if (demo && code) {
+            const markup = demo.innerHTML.trim();
+            if (card.id === 'multi-image-slider' || card.id === 'typed-text') {
+              const assetBase = new URL('../../', window.location.href).pathname;
+              code.textContent = `<!-- Theme head: load once. Adjust paths to your deployed UIF directory. -->
+<link rel="stylesheet" href="${assetBase}dist/uif.css">
+
+<!-- Page content: customize the example content and data-uif-* settings. -->
+${markup}
+
+<!-- Theme footer: load once, after the content. Reuse existing UIF startup if present. -->
+<script type="module">
+  import { autoStart } from '${assetBase}dist/uif.esm.js';
+  autoStart();
+<` + `/script>`;
+            } else code.textContent = markup;
+          }
         });
         const count = document.querySelector('#component-count');
         if (count) count.textContent = String(cards.length);
@@ -2436,9 +2485,9 @@
         });
       }
 
-      function sliderMarkup(layout, perSlide, step) {
+      function sliderMarkup(layout, perSlide, step, autoplay, interval) {
         const items = layout === 'multiple' ? perSlide : 1;
-        return `<section class="uif-carousel" data-uif="carousel" data-uif-items-per-slide="${items}" data-uif-step="${step}" tabindex="0">
+        return `<section class="uif-carousel" data-uif="carousel" data-uif-items-per-slide="${items}" data-uif-step="${step}" data-uif-autoplay="${autoplay}" data-uif-interval="${interval}" tabindex="0">
   <div class="uif-carousel-viewport">
     <article class="uif-carousel-slide" data-uif-role="slide" data-uif-state="active"><img src="image-1.jpg" alt="Describe image 1"></article>
     <article class="uif-carousel-slide" data-uif-role="slide"><img src="image-2.jpg" alt="Describe image 2"></article>
@@ -2447,7 +2496,7 @@
   <div class="uif-carousel-controls">
     <button type="button" data-uif-action="previous">Previous</button>
     <span data-uif-role="status" aria-live="polite"></span>
-    <button type="button" data-uif-action="next">Next</button>
+    <button type="button" data-uif-action="next">Next</button>${autoplay ? '\n    <button type="button" data-uif-action="toggle-autoplay" aria-pressed="true">Pause slides</button>' : ''}
   </div>
 </section>`;
       }
@@ -2458,14 +2507,24 @@
         const layout = generator.querySelector('[name="layout"]');
         const perSlide = generator.querySelector('[name="perSlide"]');
         const step = generator.querySelector('[name="step"]');
+        const autoplay = generator.querySelector('[name="autoplay"]');
+        const interval = generator.querySelector('[name="interval"]');
         const output = generator.querySelector('.component-generator-output');
         const cardCode = generator.closest('.component-card').querySelector(':scope > pre code');
         const render = () => {
           perSlide.disabled = layout.value === 'single';
+          const autoSlide = autoplay.value === 'true';
+          interval.disabled = !autoSlide;
+          const requestedInterval = Number(interval.value);
+          const duration = interval.value.trim() && Number.isFinite(requestedInterval)
+            ? Math.max(1000, Math.min(60000, Math.round(requestedInterval)))
+            : 5000;
           const markup = sliderMarkup(
             layout.value,
             Math.max(1, Number(perSlide.value)),
             Math.max(1, Number(step.value)),
+            autoSlide,
+            duration,
           );
           output.textContent = markup;
           cardCode.textContent = markup;

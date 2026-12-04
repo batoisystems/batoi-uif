@@ -65,6 +65,10 @@ This registry documents the stable declarative surface for Batoi UIF. Attributes
 | `data-uif-total`, `data-uif-total-pages`                              | Remote result metadata used by pagination controls.                                                                          |
 | `data-uif-sort`, `data-uif-direction`                                 | Active sort key and direction. Direction is `asc` or `desc`.                                                                 |
 | `data-uif-responsive`                                                 | Responsive mode: `scroll`, `priority`, `stack`, or planned `cards`.                                                          |
+| `data-uif-striped="true"`                                             | Alternate visible body row backgrounds. Override `--uif-table-stripe` to customize the shade. |
+| `data-uif-resizable="true"`                                           | Enable pointer and keyboard width controls for a simple table in scroll mode. |
+| `data-uif-table-view`                                                 | Wrap one table and its toolbar/filters/pagination to maximize them together. |
+| `data-uif-table-expand`                                               | Button inside the wrapper. An optional attribute value supplies the accessible restore label. |
 | `data-uif-selection-target`                                           | Selector receiving the selected row count.                                                                                   |
 | `data-uif-empty-text`, `data-uif-loading-text`, `data-uif-error-text` | Visible state labels for empty/loading/error rows.                                                                           |
 | `data-uif-sort` on `th`                                               | Sort key for a sortable column. Boolean/index behavior remains supported for simple tables.                                  |
@@ -84,7 +88,22 @@ This registry documents the stable declarative surface for Batoi UIF. Attributes
 | `data-uif-filter-column`                                              | Optional column key or index for column-scoped filtering.                                                                    |
 | `data-uif-filter-op`                                                  | Filter operator: `contains`, `startsWith`, `equals`, `not`, `min`, `max`, `between`, `in`, or `token`.                       |
 | `data-uif-table-controls`                                             | Groups named filter controls that contribute to remote query state.                                                          |
-| `data-uif-table-reset`                                                | Reset trigger target such as `#table-id`. Resets filters, sort, page, and selection.                                         |
+| `data-uif-table-reset`                                                | Reset trigger target such as `#table-id`. Resets filters, sort, page, selection, and adjusted column widths.                 |
+
+To maximize a table, label a `data-uif-table-view` wrapper with `aria-labelledby`
+or `aria-label` and place the table and its controls inside it. Add a
+`type="button"` with `data-uif-table-expand` and an accessible name, such as
+“Expand table”. Mark it initially `disabled`; UIF enables it when native dialogs
+are available. Use the same control or Escape to restore the original view and
+focus. Filters, sorting, selection and column widths stay with the same table.
+
+For resizing, use a single header row of unmerged `th` cells in a
+`.uif-table-wrap` scroll container, without authored column groups or hidden
+columns. Drag a divider or focus it and use Left/Right (Shift for larger steps,
+Home/End for limits). Widths stay in the current table instance; they are not
+saved between page loads. Stacked/priority tables retain their responsive layout
+without resize handles. The [table scenarios example](../examples/table-scenarios/#local)
+shows all three options together.
 
 Table lifecycle events include `uif:table-before-load`, `uif:table-loaded`, `uif:table-error`, `uif:table-state`, `uif:table-sort`, `uif:table-filter`, `uif:table-reset`, `uif:table-page`, `uif:table-page-size`, `uif:table-selection`, `uif:table-bulk-action`, and `uif:table-row-action`.
 
@@ -320,12 +339,32 @@ Use `.uif-navbar-toggle` and `.uif-sidebar-mobile-toggle` for controls that appe
 | Attribute               | Behavior                                                                                         |
 | ----------------------- | ------------------------------------------------------------------------------------------------ |
 | `data-uif="typed-text"` | Initializes a rotating typed-text controller.                                                    |
-| `data-uif-strings`      | JSON string array, or a pipe-separated fallback list.                                            |
+| `data-uif-strings`      | JSON string array. Legacy pipe-separated lists are rejected in strict mode.                      |
 | `data-uif-type-speed`   | Milliseconds between typed characters.                                                           |
 | `data-uif-delete-speed` | Milliseconds between deleted characters.                                                         |
 | `data-uif-pause`        | Milliseconds to retain each completed phrase.                                                    |
 | `data-uif-start-delay`  | Optional delay before typing starts.                                                             |
 | `data-uif-loop`         | Set to `false` to stop after the final phrase.                                                    |
+
+The component gallery's **Typed Text** Copy button includes complete markup,
+the deployed `dist/uif.css` stylesheet and a module importing `autoStart` from
+`dist/uif.esm.js`. Load the stylesheet once in the theme head, place the text
+markup in the page, and initialize UIF once from the theme footer. Adjust asset
+paths to your installation and reuse an existing UIF runtime rather than loading
+another bundle/version. No gallery stylesheet or third-party typing library is
+required.
+
+Keep `data-uif-strings` as a valid JSON array (for example,
+`data-uif-strings='["Build faster.","Ship safely."]'`). Preserve meaningful fallback
+text inside the element for pages without JavaScript. Reduced-motion preferences
+display the first phrase without animation. Typing, deleting, pause and start-delay
+values are milliseconds; `data-uif-loop="false"` stops after the last phrase.
+
+In a CMS, register scripts through the theme's approved asset mechanism if the
+editor removes them; do not relax sanitization. Under a strict Content Security
+Policy, place the startup import and `autoStart()` call in an allowed external
+module. When inserting text dynamically, call the existing app's `refresh(element)`;
+scripts inserted through `innerHTML` do not execute.
 
 Supported event modifiers include `prevent`, `stop`, `once`, `self`, `outside`, `debounce:ms`, `throttle:ms`, and common keyboard filters such as `enter`, `escape`, and `space`.
 

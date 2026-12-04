@@ -9,7 +9,7 @@
     <style>
       .icon-toolbar {
         display: grid;
-        grid-template-columns: minmax(14rem, 1fr) minmax(12rem, 16rem) auto;
+        grid-template-columns: minmax(12rem, 1.5fr) repeat(3, minmax(8rem, 1fr)) auto;
         gap: 0.75rem;
         align-items: center;
         margin-bottom: 1rem;
@@ -19,10 +19,10 @@
       .icon-filter {
         min-height: 2.75rem;
         padding: 0.5rem 0.85rem;
-        border: 1px solid #dfe3e8;
+        border: 1px solid var(--uif-border);
         border-radius: 0.65rem;
-        background: #fff;
-        color: #20252d;
+        background: var(--uif-surface-elevated);
+        color: var(--uif-text);
         font: inherit;
         box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
       }
@@ -34,7 +34,7 @@
       }
 
       .icon-count {
-        color: #667085;
+        color: var(--uif-text-muted);
         font-size: 0.86rem;
         font-weight: 600;
       }
@@ -47,13 +47,13 @@
 
       .icon-card {
         display: grid;
-        grid-template-rows: auto auto auto auto 1fr auto;
+        align-content: start;
         gap: 0.75rem;
         min-width: 0;
         padding: 1rem;
-        border: 1px solid #dfe3e8;
+        border: 1px solid var(--uif-border);
         border-radius: 0.75rem;
-        background: #fff;
+        background: var(--uif-surface-elevated);
         box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
       }
 
@@ -71,32 +71,42 @@
         font-weight: 600;
       }
 
-      .icon-tags {
+      .icon-pagination {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-        min-height: 1.65rem;
-      }
-
-      .icon-tag {
-        display: inline-flex;
         align-items: center;
-        max-width: 100%;
-        min-height: 1.45rem;
-        padding: 0.16rem 0.4rem;
-        border: 1px solid #e7eaee;
-        border-radius: 0.4rem;
-        background: #f8fafc;
-        color: #667085;
-        font-size: 0.68rem;
-        font-weight: 600;
-        line-height: 1.1;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-block: 0.75rem 1rem;
       }
 
-      .icon-tag.is-alias {
-        border-color: #d8e9f7;
-        background: #f4f9fd;
-        color: #0b72bd;
+      .icon-pagination[hidden] {
+        display: none;
+      }
+
+      .icon-pagination input {
+        inline-size: 5rem;
+      }
+
+      .icon-aliases {
+        margin: 0;
+        color: var(--uif-text-muted);
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+      }
+
+      .icon-details {
+        display: grid;
+        gap: 0.5rem;
+        margin-block-start: 0.5rem;
+      }
+
+      .icon-card summary {
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .icon-empty {
+        grid-column: 1 / -1;
       }
 
       .icon-preview {
@@ -115,13 +125,15 @@
       }
 
       .icon-preview .uif-icon {
-        width: 1.75rem;
-        height: 1.75rem;
+        width: var(--gallery-icon-size, 24px);
+        height: var(--gallery-icon-size, 24px);
+        min-width: 0;
+        min-height: 0;
       }
 
       .icon-card h2 {
         margin: 0;
-        color: #20252d;
+        color: var(--uif-text-strong);
         font-size: 0.98rem;
         font-weight: 600;
         line-height: 1.2;
@@ -188,6 +200,7 @@
       }
 
       @media (max-width: 56rem) {
+        .icon-toolbar,
         .icon-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -227,145 +240,52 @@
           <div>
             <div class="example-eyebrow">Library · SVG icons</div>
             <h1>Icon Gallery</h1>
-            <p>Every built-in Batoi UIF icon from the dependency-free SVG registry, with copy-ready declarative markup and JavaScript usage.</p>
+            <p>Browse built-in and optional Batoi UIF SVG icons. Search by name or synonym, filter by category or pack, and open an icon’s usage details to copy it.</p>
           </div>
           <div class="example-meta" aria-label="Icon gallery summary">
             <span class="example-pill" id="icon-total">0 icons</span>
+            <span class="example-pill" id="icon-preview-total"></span>
             <span class="example-pill">currentColor</span>
             <span class="example-pill">SVG-first</span>
           </div>
         </section>
 
         <div class="icon-toolbar">
-          <input class="icon-search" id="icon-search" type="search" placeholder="Search icons..." autocomplete="off">
+          <input class="icon-search" id="icon-search" type="search" placeholder="Search icons…" aria-label="Search icons" maxlength="160" autocomplete="off">
           <select class="icon-filter" id="icon-category" aria-label="Filter icons by category">
             <option value="">All categories</option>
           </select>
-          <span class="icon-count" id="icon-count">Loading icons...</span>
+          <select class="icon-filter" id="icon-pack" aria-label="Filter icons by pack">
+            <option value="">All packs</option>
+          </select>
+          <select class="icon-filter" id="icon-status" aria-label="Filter icons by status">
+            <option value="available">Available icons</option>
+          </select>
+          <button class="uif-btn uif-btn-secondary" type="button" id="icon-clear">Clear filters</button>
         </div>
 
+        <p class="icon-count" id="icon-count" role="status" tabindex="-1">Loading icons…</p>
+        <p class="uif-sr-only" id="icon-feedback" role="status"></p>
+        <label>Preview size
+          <select id="icon-preview-size" class="icon-filter">
+            <option value="16">16 px</option>
+            <option value="20">20 px</option>
+            <option value="24" selected>24 px</option>
+          </select>
+        </label>
+        <form class="icon-pagination" id="icon-pagination" aria-label="Icon pages" hidden>
+          <button class="uif-btn uif-btn-secondary" id="icon-previous" type="button">Previous</button>
+          <label for="icon-page">Page</label>
+          <input class="uif-input" id="icon-page" type="number" min="1" step="1" value="1" required>
+          <span id="icon-page-total"></span>
+          <button class="uif-btn uif-btn-secondary" type="submit">Go</button>
+          <button class="uif-btn uif-btn-secondary" id="icon-next" type="button">Next</button>
+        </form>
         <section class="icon-grid" id="icon-grid" aria-label="Available icons"></section>
       </div>
     </main>
 
-    <script type="module">
-      import { getIconMetadata, icon, iconSets, icons, mountIcons, searchIcons } from '../../dist/uif.esm.js?v=20260524-batoi-icon-v3';
-
-      const grid = document.querySelector('#icon-grid');
-      const search = document.querySelector('#icon-search');
-      const category = document.querySelector('#icon-category');
-      const total = document.querySelector('#icon-total');
-      const count = document.querySelector('#icon-count');
-
-      function escapeHtml(value) {
-        return String(value)
-          .replaceAll('&', '&amp;')
-          .replaceAll('<', '&lt;')
-          .replaceAll('>', '&gt;')
-          .replaceAll('"', '&quot;');
-      }
-
-      function titleFor(name) {
-        return name.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
-      }
-
-      function markupFor(name) {
-        return `<span data-uif-icon="${name}" data-uif-icon-title="${titleFor(name)}"></span>`;
-      }
-
-      function scriptFor(name) {
-        return `import { icon } from 'batoi-uif';\nconst svg = icon('${name}', { title: '${titleFor(name)}' });`;
-      }
-
-      function cssFor(name) {
-        return `[data-uif-icon="${name}"] .uif-icon {\n  inline-size: 1.5rem;\n  block-size: 1.5rem;\n  color: currentColor;\n}`;
-      }
-
-      function chipsFor(metadata) {
-        if (!metadata) return '';
-        const aliases = metadata.aliases.slice(0, 2).map((alias) => `<span class="icon-tag is-alias">${escapeHtml(alias)}</span>`);
-        const tags = metadata.tags
-          .filter((tag) => tag !== metadata.name && tag !== metadata.category)
-          .slice(0, 3)
-          .map((tag) => `<span class="icon-tag">${escapeHtml(tag)}</span>`);
-        return [...aliases, ...tags].join('');
-      }
-
-      const iconNames = Object.keys(icons).sort((a, b) => a.localeCompare(b));
-      total.textContent = `${iconNames.length} icons`;
-
-      Object.entries(iconSets).forEach(([name, registry]) => {
-        const option = document.createElement('option');
-        option.value = name;
-        option.textContent = `${titleFor(name)} (${Object.keys(registry).length})`;
-        category.append(option);
-      });
-
-      function renderIcons() {
-        const visible = searchIcons(search.value, { category: category.value });
-        count.textContent = `${visible.length} of ${iconNames.length} icons`;
-        grid.innerHTML = visible.map((name) => {
-          const declarative = markupFor(name);
-          const js = scriptFor(name);
-          const css = cssFor(name);
-          const svg = icon(name, { title: titleFor(name) });
-          const metadata = getIconMetadata(name);
-          return `
-            <article class="icon-card" data-icon-name="${escapeHtml(name)}">
-              <div class="icon-preview ${metadata?.category === 'brand' ? 'is-brand' : ''}" aria-hidden="true">${svg}</div>
-              <h2>${escapeHtml(name)}</h2>
-              <span class="icon-category">${escapeHtml(metadata?.category ?? 'uncategorized')}</span>
-              <div class="icon-tags">${chipsFor(metadata)}</div>
-              <pre class="icon-code"><code>${escapeHtml(declarative)}</code></pre>
-              <pre class="icon-code"><code>${escapeHtml(css)}</code></pre>
-              <div class="icon-actions">
-                <button class="icon-copy" type="button" data-copy="${escapeHtml(name)}"><span data-uif-icon="copy"></span>Name</button>
-                <button class="icon-copy" type="button" data-copy="${escapeHtml(declarative)}"><span data-uif-icon="copy"></span>Markup</button>
-                <button class="icon-copy" type="button" data-copy="${escapeHtml(js)}"><span data-uif-icon="copy"></span>JS</button>
-                <button class="icon-copy" type="button" data-copy="${escapeHtml(css)}"><span data-uif-icon="copy"></span>CSS</button>
-                <button class="icon-copy" type="button" data-copy="${escapeHtml(svg)}"><span data-uif-icon="copy"></span>SVG</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-        mountIcons(grid);
-      }
-
-      async function copyText(value) {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(value);
-          return;
-        }
-        const input = document.createElement('textarea');
-        input.value = value;
-        input.setAttribute('readonly', '');
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.append(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
-      }
-
-      document.addEventListener('click', async (event) => {
-        const button = event.target.closest('[data-copy]');
-        if (!button) return;
-        await copyText(button.dataset.copy);
-        const label = button.textContent;
-        button.classList.add('is-copied');
-        button.textContent = 'Copied';
-        window.setTimeout(() => {
-          button.classList.remove('is-copied');
-          button.innerHTML = '<span data-uif-icon="copy"></span>' + label;
-          mountIcons(button);
-        }, 1200);
-      });
-
-      search.addEventListener('input', renderIcons);
-      category.addEventListener('change', renderIcons);
-      mountIcons(document);
-      renderIcons();
-    </script>
+    <script type="module" src="./gallery.js"></script>
       <script type="module" src="../shared/example-nav.js"></script>
   </body>
 </html>

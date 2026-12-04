@@ -134,13 +134,30 @@ test('component deep links resolve generated anchors on initial navigation', asy
 
 test('icon gallery provides CSS usage and first-party brand icons', async ({ page }) => {
   await page.goto('/examples/icon-gallery/');
+  await expect(page.locator('.icon-card')).toHaveCount(48);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page).toHaveURL(/icon-page=2/);
+  await expect(page.locator('#icon-count')).toContainText('49–96');
+  await page.getByRole('spinbutton', { name: 'Page', exact: true }).fill('42');
+  await page.getByRole('button', { name: 'Go', exact: true }).click();
+  await expect(page.locator('#icon-count')).toContainText('1969–2000 of 2000');
+  await expect(page.locator('.icon-card')).toHaveCount(32);
   await page.locator('#icon-category').selectOption('brand');
 
   await expect(page.locator('[data-icon-name="facebook"]')).toBeVisible();
   await expect(page.locator('[data-icon-name="x-twitter"]')).toBeVisible();
   const facebook = page.locator('[data-icon-name="facebook"]');
+  await facebook.locator('summary').click();
   await expect(facebook.locator('pre code').nth(1)).toContainText(
     '[data-uif-icon="facebook"] .uif-icon',
   );
-  await expect(facebook.getByRole('button', { name: 'CSS' })).toBeVisible();
+  await expect(facebook.getByRole('button', { name: 'Copy CSS for facebook' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.locator('#icon-pack').selectOption('table-analysis');
+  await page.getByRole('searchbox', { name: 'Search icons', exact: true }).fill('zebra stripes');
+  await expect(page.locator('.icon-card')).toHaveCount(1);
+  await expect(page.locator('[data-icon-name="row-stripes"]')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('[data-icon-name="row-stripes"]')).toBeVisible();
 });

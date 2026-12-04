@@ -1,6 +1,6 @@
 import {
   initAccordion
-} from "../chunk-RMBMSIL6.js";
+} from "../chunk-T55GNJP3.js";
 export {
   initAccordion
 };

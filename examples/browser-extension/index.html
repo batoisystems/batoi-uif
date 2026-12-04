@@ -13,6 +13,25 @@
         gap: 1rem;
       }
 
+      .extension-grid > .example-card {
+        display: grid;
+        align-content: start;
+        gap: 1rem;
+        padding: clamp(0.875rem, 2vw, 1.5rem);
+      }
+
+      .extension-grid .example-card-head h2 {
+        margin: 0;
+      }
+
+      .extension-grid .example-card-head p {
+        margin: 0.5rem 0 0;
+      }
+
+      .extension-grid .example-card-body {
+        min-width: 0;
+      }
+
       .extension-code {
         overflow: auto;
         max-height: 32rem;
@@ -25,14 +44,19 @@
       }
 
       @media (max-width: 56rem) {
+        .example-topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
         .extension-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     </style>
   </head>
-  <body>
-    <main class="example-page example-shell example-frame">
+  <body class="example-page example-shell">
+    <main class="example-frame">
       <header class="example-topbar">
         <a class="example-brand" href="../"><img class="example-uif-logo" src="../../docs/assets/logo/uif-color.svg" alt="Batoi UIF" width="32" height="32"><span><strong>Batoi UIF</strong><span>Extension Kit</span></span></a>
         <nav class="example-actions" aria-label="Examples">
@@ -66,9 +90,9 @@
           </div>
           <div class="example-card-body">
             <div class="uif-stack">
-              <div class="uif-summary-block"><span data-uif-icon="desktop"></span><div><strong>Popup</strong><p>Fast task launcher and status panel.</p></div></div>
-              <div class="uif-summary-block"><span data-uif-icon="sidebar"></span><div><strong>Side panel</strong><p>Workspace-aware assistant, checklist, or dashboard.</p></div></div>
-              <div class="uif-summary-block"><span data-uif-icon="code"></span><div><strong>Content script</strong><p>Mount governed UI onto approved host pages.</p></div></div>
+              <div class="uif-summary-block"><span data-uif-icon="extension-popup"></span><div><strong>Popup</strong><p>Fast task launcher and status panel.</p></div></div>
+              <div class="uif-summary-block"><span data-uif-icon="extension-side-panel"></span><div><strong>Side panel</strong><p>Workspace-aware assistant, checklist, or dashboard.</p></div></div>
+              <div class="uif-summary-block"><span data-uif-icon="extension-content-script"></span><div><strong>Content script</strong><p>Mount governed UI onto approved host pages.</p></div></div>
             </div>
           </div>
         </article>
@@ -76,7 +100,7 @@
         <article class="example-card">
           <div class="example-card-head">
             <h2>Generated Manifest</h2>
-            <p>Copy this into an extension project and point the HTML pages at the UIF distribution.</p>
+            <p><span data-uif-icon="extension-permission" aria-hidden="true"></span> Review permissions before copying this into an extension project.</p>
           </div>
           <div class="example-card-body">
             <pre class="extension-code"><code id="manifest-output"></code></pre>
@@ -86,7 +110,12 @@
     </main>
 
     <script type="module">
-      import { createExtensionManifest, mountIcons } from '../../dist/uif.esm.js';
+      import { createExtensionManifest, mountIcons, registerIcon } from '../../dist/uif.esm.js';
+      import { icons as platformIcons } from '../icon-gallery/packs/platform-devices.js';
+
+      for (const name of ['extension-popup', 'extension-side-panel', 'extension-content-script', 'extension-permission']) {
+        registerIcon(name, platformIcons[name].body);
+      }
 
       const manifest = createExtensionManifest({
         name: 'Batoi UIF Workspace Helper',
