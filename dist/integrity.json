@@ -21,9 +21,9 @@
     },
     "provenance.json": {
       "bytes": 5622,
-      "gzipBytes": 1816,
-      "sha256": "a74d9c44f8c6080d363e8502096d1406278b5c29e234106dd70d942c158a30b7",
-      "sri": "sha384-GvugxzAeA5/35d4EIkgYkccioSnd7jt7+1FksDF+UI5qLi0DLpTlganJtKiTsWKH"
+      "gzipBytes": 1814,
+      "sha256": "e18bb1635bc6a24945904bb76f1fcb0a94472a2bb12eecd16f6a62f5d891240b",
+      "sri": "sha384-N6qSvM4gI6kwzOSlEupoJ0k+pkgvSWQdEz7VXSXnUzryEa6nNF7VHtRF9tFmPF3/"
     },
     "sbom.cdx.json": {
       "bytes": 16561,
