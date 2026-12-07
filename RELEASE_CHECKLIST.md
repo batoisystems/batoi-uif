@@ -9,3 +9,7 @@
 - [ ] Review docs and examples.
 - [ ] Update `CHANGELOG.md`.
 - [ ] Confirm package metadata and license.
+
+If the automatic GitHub Pages run fails before it starts, run **Publish documentation**
+manually from `main` with the CI run ID and successful attempt number. The manual
+run only publishes that revision if it matches the latest stable GitHub release tag.

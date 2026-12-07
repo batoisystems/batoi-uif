@@ -5,6 +5,17 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: Successful CI run ID for the latest stable release
+        required: true
+        type: string
+      ci_attempt:
+        description: Successful attempt number within that CI run
+        required: true
+        type: string
+        default: '1'
 
 permissions:
   contents: read
@@ -15,12 +26,53 @@ concurrency:
 
 jobs:
   build:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     steps:
+      - name: Resolve the CI-verified source revision
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOMATIC_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          CI_ATTEMPT: ${{ inputs.ci_attempt }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            if [[ ! "$CI_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$CI_ATTEMPT" =~ ^[1-9][0-9]*$ ]]; then
+              echo "::error::The CI run ID and attempt must be positive integers."
+              exit 1
+            fi
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID/attempts/$CI_ATTEMPT")
+            sha=$(jq -er --arg repo "$GITHUB_REPOSITORY" '
+              select(.path == ".github/workflows/ci.yml" and .event == "push" and
+                     .head_branch == "main" and .head_repository.full_name == $repo and
+                     .status == "completed" and .conclusion == "success") | .head_sha
+            ' <<< "$run") || { echo "::error::Use a successful attempt of CI on this repository's main branch."; exit 1; }
+            tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            release_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq '.sha')
+            if [[ "$sha" != "$release_sha" ]]; then
+              echo "::error::The selected CI attempt did not test the latest stable release tag."
+              exit 1
+            fi
+          else
+            sha=$AUTOMATIC_SHA
+          fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
