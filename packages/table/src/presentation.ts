@@ -86,9 +86,52 @@ export function mountColumnResize(table: HTMLTableElement, signal: AbortSignal):
   let originalWidth = '';
   let originalPriority = '';
   let releaseDrag: (() => void) | undefined;
+  const controls = doc.createElement('details');
+  controls.className = 'uif-table-widths';
+  const summary = doc.createElement('summary');
+  summary.textContent = 'Column widths';
+  const label = doc.createElement('label');
+  const select = doc.createElement('select');
+  select.setAttribute('aria-label', 'Column to resize');
+  label.append('Column ', select);
+  const current = doc.createElement('output');
+  const widthLabel = doc.createElement('label');
+  const widthInput = doc.createElement('input');
+  let widthEdited = false;
+  widthInput.type = 'number';
+  widthInput.min = String(min);
+  widthInput.addEventListener('input', () => { widthEdited = true; }, { signal });
+  widthLabel.append('Width in pixels ', widthInput);
+  const apply = doc.createElement('button');
+  apply.type = 'button';
+  apply.textContent = 'Apply width';
+  apply.addEventListener('click', () => {
+    if (!Number.isFinite(widthInput.valueAsNumber) || !widthInput.reportValidity()) return;
+    const index = select.selectedIndex;
+    adjust(index, widthInput.valueAsNumber, max(readWidth(index)));
+  }, { signal });
+  const buttons = [-32, 32].map((delta) => {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.textContent = delta < 0 ? 'Narrower' : 'Wider';
+    button.addEventListener('click', () => {
+      const index = select.selectedIndex;
+      const width = readWidth(index);
+      adjust(index, width + delta, max(width));
+    }, { signal });
+    return button;
+  });
+  controls.append(summary, label, ' ', buttons[0], ' ', buttons[1], ' ', widthLabel, ' ', apply, ' ', current);
   const measure = (header: HTMLTableCellElement) => Math.max(min, Math.round(header.getBoundingClientRect().width));
   const max = (width: number) => Math.max(1200, width);
   const readWidth = (index: number) => widths?.[index] ?? measure(headers[index]);
+  const syncWidth = () => {
+    const width = readWidth(select.selectedIndex);
+    widthInput.value = String(width);
+    widthInput.max = String(max(width));
+    current.value = `${width} pixels`;
+    widthEdited = false;
+  };
   const setValue = (handle: HTMLElement, width: number) => {
     handle.setAttribute('aria-valuenow', String(width));
     handle.setAttribute('aria-valuemax', String(max(width)));
@@ -107,14 +150,19 @@ export function mountColumnResize(table: HTMLTableElement, signal: AbortSignal):
     columns[index].style.width = `${widths[index]}px`;
     table.style.setProperty('width', `${widths.reduce((sum, value) => sum + value, 0)}px`);
     handles.forEach((handle, column) => setValue(handle, readWidth(column)));
+    if (controls.open) syncWidth();
   };
   const handles = headers.map((header, index) => {
     const handle = doc.createElement('span');
+    const name = header.dataset.uifLabel || header.textContent?.trim() || `column ${index + 1}`;
+    const option = doc.createElement('option');
+    option.textContent = name;
+    select.append(option);
     handle.className = 'uif-table-resize-handle';
     handle.tabIndex = 0;
     handle.setAttribute('role', 'separator');
     handle.setAttribute('aria-orientation', 'vertical');
-    handle.setAttribute('aria-label', `Resize ${header.dataset.uifLabel || header.textContent?.trim() || `column ${index + 1}`}`);
+    handle.setAttribute('aria-label', `Resize ${name}`);
     handle.setAttribute('aria-valuemin', String(min));
     const rtl = () => doc.defaultView?.getComputedStyle(header).direction === 'rtl' ? -1 : 1;
     handle.addEventListener('focus', () => setValue(handle, readWidth(index)), { signal });
@@ -138,30 +186,64 @@ export function mountColumnResize(table: HTMLTableElement, signal: AbortSignal):
       const width = readWidth(index);
       const direction = rtl();
       const pointer = event.pointerId;
+      const startX = event.clientX;
+      const wasAdjusted = Boolean(widths);
       const drag = new AbortController();
-      handle.setPointerCapture(pointer);
+      // Document listeners preserve the drag if capture is unavailable or the pointer
+      // leaves the divider while the resized column changes its position.
+      try { handle.setPointerCapture(pointer); } catch { /* use document listeners */ }
+      handle.classList.add('is-resizing');
       releaseDrag = () => {
         drag.abort();
-        if (handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer);
+        handle.classList.remove('is-resizing');
         releaseDrag = undefined;
+        if (handle.hasPointerCapture?.(pointer)) handle.releasePointerCapture(pointer);
       };
-      const options = { signal: drag.signal };
-      handle.addEventListener('pointermove', (move) => {
-        if (move.pointerId === pointer && (move.clientX !== event.clientX || widths)) {
-          adjust(index, width + (move.clientX - event.clientX) * direction, max(width));
-        }
+      const options = { signal: drag.signal, capture: true };
+      let latestWidth = width;
+      const applyPointer = (move: PointerEvent) => {
+        const next = Math.max(min, Math.min(max(width), Math.round(width + (move.clientX - startX) * direction)));
+        if (next === latestWidth) return;
+        latestWidth = next;
+        adjust(index, next, max(width));
+      };
+      const cancel = () => {
+        releaseDrag?.();
+        if (wasAdjusted) {
+          if (latestWidth !== width) adjust(index, width, max(width));
+        } else if (widths) reset();
+      };
+      doc.addEventListener('pointermove', (move) => {
+        if (move.pointerId === pointer) applyPointer(move);
       }, options);
-      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-        handle.addEventListener(type, (end) => {
-          if ((end as PointerEvent).pointerId === pointer) releaseDrag?.();
-        }, options);
-      }
+      doc.addEventListener('pointerup', (end) => {
+        if (end.pointerId !== pointer) return;
+        applyPointer(end);
+        releaseDrag?.();
+      }, options);
+      doc.addEventListener('pointercancel', (end) => {
+        if (end.pointerId === pointer) cancel();
+      }, options);
+      handle.addEventListener('lostpointercapture', (end) => {
+        if (end.pointerId === pointer) cancel();
+      }, options);
+      doc.addEventListener('keydown', (key) => {
+        if (key.key !== 'Escape') return;
+        key.preventDefault();
+        key.stopPropagation();
+        cancel();
+      }, options);
+      doc.defaultView?.addEventListener('blur', cancel, options);
     }, { signal });
     header.classList.add('uif-table-resize-header');
     header.append(handle);
     setValue(handle, readWidth(index));
     return handle;
   });
+  const wrap = table.parentElement;
+  (wrap?.matches('.uif-table-wrap') ? wrap : table).before(controls);
+  select.addEventListener('change', syncWidth, { signal });
+  controls.addEventListener('toggle', () => { if (controls.open && !widthEdited) syncWidth(); }, { signal });
   const reset = () => {
     releaseDrag?.();
     if (!widths) return;
@@ -170,11 +252,13 @@ export function mountColumnResize(table: HTMLTableElement, signal: AbortSignal):
     table.style.setProperty('width', originalWidth, originalPriority);
     widths = undefined;
     handles.forEach((handle, index) => setValue(handle, readWidth(index)));
+    if (controls.open) syncWidth();
   };
   return {
     reset,
     destroy() {
       reset();
+      controls.remove();
       handles.forEach((handle, index) => {
         handle.remove();
         headers[index].classList.remove('uif-table-resize-header');

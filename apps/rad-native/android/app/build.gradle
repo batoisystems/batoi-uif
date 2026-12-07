@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+def workspaceRoot = rootProject.projectDir.toPath().resolve('../../..').normalize().toFile()
+def appRoot = rootProject.projectDir.parentFile
+def bundleDir = layout.buildDirectory.dir('generated/uif-assets')
+def bundleFile = bundleDir.map { it.file('application.js') }
+
+def bundlePortableApp = tasks.register('bundlePortableApp', Exec) {
+    workingDir appRoot
+    inputs.files(new File(appRoot, 'bundle.mjs'), new File(appRoot, 'native-app.ts'),
+        new File(workspaceRoot, 'apps/rad-starter/src/job-app.ts'),
+        new File(workspaceRoot, 'apps/rad-starter/src/job-fixtures.ts'),
+        new File(workspaceRoot, 'packages/profiles/src/portable-screen.ts'),
+        new File(workspaceRoot, 'package-lock.json'))
+    outputs.file(bundleFile)
+    commandLine 'node', 'bundle.mjs', bundleFile.get().asFile.absolutePath
+}
+
+android {
+    namespace 'com.batoi.uif.radengine'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.batoi.uif.radengine'
+        minSdk 33
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets.main.assets.srcDir(bundleDir)
+}
+
+tasks.named('preBuild').configure { dependsOn(bundlePortableApp) }
+
+dependencies {
+    implementation 'org.mozilla:rhino:1.9.1'
+}

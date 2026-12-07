@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">UIF RAD Pilot</string>
+    <string name="title_activity_main">UIF RAD Pilot</string>
+    <string name="package_name">com.batoi.uif.radpilot</string>
+    <string name="custom_url_scheme">com.batoi.uif.radpilot</string>
+</resources>

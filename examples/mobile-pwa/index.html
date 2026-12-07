@@ -33,7 +33,10 @@
           <div>
             <div class="app-eyebrow">Mobile · PWA</div>
             <h1>Installable mobile shell with offline and update-ready states.</h1>
-            <p>A progressive web app layout for install prompts, offline messaging, cached tasks, and bottom navigation.</p>
+            <p>Install and task states below are simulated. The offline fallback can be tried for this example only.</p>
+            <p><button type="button" class="app-copy" id="enable-offline-demo" hidden>Enable offline demo</button></p>
+            <p id="offline-demo-status" role="status"></p>
+            <p><a href="./offline.html">Read the offline fallback</a></p>
           </div>
           <div class="app-hero-metrics" aria-label="Example highlights">
             <div class="app-stat"><span class="app-icon" data-uif-icon="offline"></span><div><strong>UIF</strong><span>Declarative behavior</span></div></div>
@@ -99,6 +102,7 @@
       </div>
     </main>
     <script type="module" src="../shared/app-showcase.js"></script>
+    <script type="module" src="./offline-demo.js"></script>
       <script type="module" src="../shared/example-nav.js"></script>
   </body>
 </html>

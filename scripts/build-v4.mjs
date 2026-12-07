@@ -10,6 +10,14 @@ import { workspaceSource } from './workspace-source.mjs';
 import { compileTheme, starterTheme } from '../tools/theme/compiler.mjs';
 
 const root = new URL('../', import.meta.url);
+await build({
+  entryPoints: ['apps/rad-starter/src/inspection-jobs.ts'],
+  outfile: 'examples/v4-rad/portable-jobs.js',
+  bundle: true,
+  minify: true,
+  format: 'esm',
+  target: 'es2022',
+});
 const out = new URL('dist/v4/', root);
 mkdirSync(out, { recursive: true });
 const budgets = JSON.parse(readFileSync(new URL('release-budgets.json', root), 'utf8')).consumerGzipBytes;

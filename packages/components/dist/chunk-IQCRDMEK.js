@@ -1,0 +1,1 @@
+function a(e){return e.setAttribute("role","navigation"),e.querySelectorAll("[data-uif-page]").forEach(t=>{let n=t.dataset.uifState==="active"||t.getAttribute("aria-current")==="page";t.setAttribute("aria-current",n?"page":"false")}),{destroy:()=>{}}}export{a};

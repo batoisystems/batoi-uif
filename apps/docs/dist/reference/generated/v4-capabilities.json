@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "frameworkVersion": "4.1.0",
+  "frameworkVersion": "4.2.0",
   "components": [
     {
       "name": "accordion",

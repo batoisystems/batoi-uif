@@ -229,6 +229,7 @@ export function createAdvancedStore<T extends State>(initialState: T, options: S
   return api;
 }
 
+/** @deprecated Use createArtifactStore. */
 export function createMicroAppStore<T extends State>(initialState: T, options: MicroAppStoreOptions = {}) {
   const base = createAdvancedStore(initialState, { ...options, immutable: true });
   const historyLimit = Math.max(1, options.historyLimit ?? 50);

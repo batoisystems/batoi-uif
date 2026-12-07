@@ -2,6 +2,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { clearErrors, initForm, registerAsyncRule, registerFieldAdapter, registerValidationMessage, showErrorSummary, showErrors, validateField, validateForm, validateFormAsync } from './index.js';
 
 describe('forms', () => {
+  it('focuses a single linked summary after enhanced validation fails', async () => {
+    document.body.innerHTML = '<form><input name="email" data-uif-rule="required"><button>Submit</button></form>';
+    const form = document.querySelector('form')!;
+    const controller = initForm(form);
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(document.activeElement).toBe(form.querySelector('.uif-error-summary')));
+    expect(form.querySelectorAll('[role="alert"]')).toHaveLength(0);
+    form.querySelector('a')!.click();
+    expect(document.activeElement).toBe(form.querySelector('input'));
+    controller.destroy();
+  });
   it('validates required and email rules', () => {
     document.body.innerHTML = '<form><input name="email" data-uif-rule="required|email" value="bad"></form>';
     const form = document.querySelector('form') as HTMLFormElement;

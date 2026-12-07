@@ -6,7 +6,7 @@ const pack = definePack("logistics-field", "Logistics and field service", "Indus
   "route-sequence": "M4 4h4v4H4zm12 12h4v4h-4zM8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8",
   "dock-appointment": "M3 7l9-4 9 4v13H3zm4 13v-9h10v9m-10-6h10m-10 3h6",
   "pallet-label": "M4 5h7v10H4zm9 0h7v10h-7zM3 17h18m-16 0v3m7-3v3m7-3v3M6 8h3m6 0h3",
-  "cargo-seal": "M4 7l8-4 8 4-8 4zm0 0v10l8 4 8-4V7m-8 4v10m3-8h3v4h-3z",
+  "cargo-seal": "M3 8h18v11H3Zm4 1v9m10-9v9m-7-3h4v4h-4Zm1-6V6a1 1 0 0 1 2 0v3",
   "customs-hold": "M4 4h16v16H4zm0 5h16m-11 4v4m6-4v4m-9-6h12",
   "delivery-geofence": "M5 4H3v3m16-3h2v3m0 10v3h-2m-14 0H3v-3m9 1s-4-4-4-7a4 4 0 1 1 8 0c0 3-4 7-4 7Zm0-8h.1",
 }, {

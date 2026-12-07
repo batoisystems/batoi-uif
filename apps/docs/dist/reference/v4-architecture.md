@@ -71,7 +71,7 @@ Desktop enhances server-rendered shell/navigation/density and connection status;
 it does not render a native app or gain filesystem/tool authority. Persistent
 preferences require explicit, correctly partitioned application storage keys.
 
-Optional agent, Micro App, migration, editor, chart and authoring metadata must
+Optional agent, legacy manifest, migration, editor, chart and authoring metadata must
 not enter the essential production graph. No framework package gains an external
 runtime dependency. Build/authoring tools run separately from browser code.
 

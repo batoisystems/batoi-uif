@@ -36,6 +36,7 @@ export interface MicroAppPermissionsManifest {
   mcp?: boolean;
 }
 
+/** @deprecated Legacy UIF manifest. Use application configuration and UIF Net connectors. */
 export interface MicroAppManifest {
   name: string;
   type: 'micro-app';
@@ -168,6 +169,7 @@ function normalizePermissions(raw: unknown, issues: MicroAppManifestIssue[]): Mi
   };
 }
 
+/** @deprecated Use application configuration and UIF Net connectors. */
 export function validateMicroAppManifest(input: unknown): MicroAppManifestResult {
   const issues: MicroAppManifestIssue[] = [];
   const rawSource = isRecord(input) ? input : {};
@@ -202,6 +204,7 @@ export function validateMicroAppManifest(input: unknown): MicroAppManifestResult
   return { manifest, issues, valid: issues.length === 0 };
 }
 
+/** @deprecated Use application configuration and UIF Net connectors. */
 export function parseMicroAppManifest(input: unknown): MicroAppManifest {
   const result = validateMicroAppManifest(input);
   if (!result.valid) {
@@ -241,6 +244,7 @@ function sourceAllowed(src: string | undefined, permissions: MicroAppPermissions
   }
 }
 
+/** @deprecated Use application configuration and UIF Net connectors. */
 export function listMicroAppConnectorWorkflows(manifest: MicroAppManifest): MicroAppConnectorWorkflow[] {
   return manifest.connectors.map((connector, index) => {
     const name = connector.name || `Connector ${index + 1}`;
@@ -277,6 +281,7 @@ export function listMicroAppConnectorWorkflows(manifest: MicroAppManifest): Micr
   });
 }
 
+/** @deprecated Use application configuration and UIF Net connectors. */
 export function validateMicroAppConnectorWorkflows(manifest: MicroAppManifest): MicroAppManifestIssue[] {
   return listMicroAppConnectorWorkflows(manifest)
     .map((workflow, index): MicroAppManifestIssue | undefined =>

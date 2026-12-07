@@ -72,10 +72,13 @@ function normalizeNavigation() {
         ? 'examples-pill'
         : 'example-pill';
   const current = currentExample();
-  if (artifactNavigation) nav.querySelectorAll(':scope > a').forEach((link) => link.remove());
-  else nav.replaceChildren();
+  const prerendered = nav.hasAttribute('data-example-nav-static');
   nav.setAttribute('aria-label', 'Example navigation');
-  for (const [label, path, icon] of destinations) {
+  if (!prerendered) {
+    if (artifactNavigation) nav.querySelectorAll(':scope > a').forEach((link) => link.remove());
+    else nav.replaceChildren();
+  }
+  for (const [label, path, icon] of prerendered ? [] : destinations) {
     const target = path.replace(/\/$/, '').replace(/^\.\/$/, '');
     const link = document.createElement('a');
     link.className = pillClass;
@@ -91,24 +94,26 @@ function normalizeNavigation() {
     if (artifactNavigation) nav.insertBefore(link, nav.querySelector(':scope > button'));
     else nav.append(link);
   }
+  let search = nav.querySelector('.example-search');
+  let theme = nav.querySelector('[data-example-theme-toggle]');
+  if (!prerendered) {
+    search = document.createElement('form');
+    search.className = 'example-search';
+    search.setAttribute('role', 'search');
+    search.innerHTML = `<label class="uif-sr-only" for="example-search-input">Search examples and components</label>
+      <input id="example-search-input" type="text" role="combobox" aria-autocomplete="list" placeholder="Search examples and components" autocomplete="off" aria-controls="example-search-results" aria-expanded="false">
+      <div id="example-search-results" class="example-search-results" role="listbox" aria-label="Matching examples and components" hidden></div>
+      <div class="example-search-empty" role="status"></div>`;
+    nav.append(search);
+    theme = document.createElement('button');
+    theme.className = pillClass;
+    theme.type = 'button';
+    theme.dataset.exampleThemeToggle = '';
+    theme.innerHTML =
+      '<span data-uif-icon="spark" aria-hidden="true"></span><span data-theme-label>Dark</span>';
+    nav.append(theme);
+  }
   mountIcons(nav);
-
-  const search = document.createElement('form');
-  search.className = 'example-search';
-  search.setAttribute('role', 'search');
-  search.innerHTML = `<label class="uif-sr-only" for="example-search-input">Search examples and components</label>
-    <input id="example-search-input" type="search" placeholder="Search examples and components" autocomplete="off" aria-controls="example-search-results" aria-expanded="false">
-    <div id="example-search-results" class="example-search-results" role="listbox" hidden></div>`;
-  nav.append(search);
-
-  const theme = document.createElement('button');
-  theme.className = pillClass;
-  theme.type = 'button';
-  theme.dataset.exampleThemeToggle = '';
-  theme.innerHTML =
-    '<span data-uif-icon="spark" aria-hidden="true"></span><span data-theme-label>Dark</span>';
-  nav.append(theme);
-  mountIcons(theme);
   theme.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     window.localStorage.setItem(themeKey, next);
@@ -176,28 +181,52 @@ function normalizeComponentAnchors() {
 function initializeSearch(form) {
   const input = form.querySelector('input');
   const results = form.querySelector('[role="listbox"]');
+  const status = form.querySelector('[role="status"]');
   let catalogPromise;
+  let generation = 0;
+  let active = -1;
+
+  const select = (index) => {
+    active = index;
+    [...results.children].forEach((option, i) =>
+      option.setAttribute('aria-selected', String(i === index)),
+    );
+    const option = results.children[index];
+    if (option) {
+      input.setAttribute('aria-activedescendant', option.id);
+      option.scrollIntoView({ block: 'nearest' });
+    } else input.removeAttribute('aria-activedescendant');
+  };
 
   const hide = () => {
+    generation++;
+    select(-1);
     results.hidden = true;
     input.setAttribute('aria-expanded', 'false');
+    status.textContent = '';
   };
   const render = async () => {
     const query = input.value.trim().toLowerCase();
-    if (!query) return hide();
+    hide();
+    if (!query) return;
+    const request = generation;
     catalogPromise ??= buildSearchCatalog();
     try {
       const catalog = await catalogPromise;
+      if (request !== generation) return;
       const matches = catalog
         .filter((item) =>
           `${item.label} ${item.description} ${item.type}`.toLowerCase().includes(query),
         )
         .slice(0, 8);
       results.replaceChildren(
-        ...matches.map((item) => {
+        ...matches.map((item, index) => {
           const link = document.createElement('a');
           link.href = item.url;
+          link.id = `example-search-option-${index}`;
+          link.tabIndex = -1;
           link.setAttribute('role', 'option');
+          link.setAttribute('aria-selected', 'false');
           const label = document.createElement('strong');
           label.textContent = item.label;
           const meta = document.createElement('span');
@@ -206,29 +235,39 @@ function initializeSearch(form) {
           return link;
         }),
       );
-      if (!matches.length) {
-        const empty = document.createElement('span');
-        empty.className = 'example-search-empty';
-        empty.textContent = 'No matching example or component';
-        results.append(empty);
-      }
-      results.hidden = false;
-      input.setAttribute('aria-expanded', 'true');
+      results.hidden = !matches.length;
+      input.setAttribute('aria-expanded', String(matches.length > 0));
+      if (!matches.length) status.textContent = 'No matching example or component';
     } catch {
-      results.replaceChildren();
-      const empty = document.createElement('span');
-      empty.className = 'example-search-empty';
-      empty.textContent = 'Search is temporarily unavailable';
-      results.append(empty);
-      results.hidden = false;
+      catalogPromise = undefined;
+      if (request === generation) status.textContent = 'Search is temporarily unavailable';
     }
   };
   input.addEventListener('input', render);
   input.addEventListener('focus', render);
+  results.addEventListener('mousedown', (event) => {
+    if (event.button === 0 && event.target.closest('a')) event.preventDefault();
+  });
+  input.addEventListener('keydown', async (event) => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      hide();
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    if (results.hidden) await render();
+    if (results.hidden) return;
+    const last = results.children.length - 1;
+    select(event.key === 'ArrowDown' ? Math.min(active + 1, last) : active === -1 ? last : Math.max(0, active - 1));
+  });
+  form.addEventListener('focusout', (event) => {
+    if (!form.contains(event.relatedTarget)) hide();
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    await render();
-    results.querySelector('a')?.click();
+    if (results.hidden) await render();
+    if (!results.hidden) results.children[Math.max(0, active)]?.click();
   });
   document.addEventListener('click', (event) => {
     if (!form.contains(event.target)) hide();
@@ -236,9 +275,11 @@ function initializeSearch(form) {
 }
 
 function installNavigationStyles() {
-  const style = document.createElement('style');
-  style.textContent = `.example-search{position:relative;min-width:min(19rem,100%)}.example-search input{width:100%;min-height:2.25rem;padding:.4rem .75rem;border:1px solid var(--uif-border,#dfe3e8);border-radius:.5rem;background:var(--uif-surface-elevated,#fff);color:var(--uif-text,#344054);font:inherit}.example-search input:focus{border-color:var(--uif-color-primary,#0b72bd);outline:3px solid color-mix(in srgb,var(--uif-color-primary,#0b72bd),transparent 84%)}.example-search-results{position:absolute;top:calc(100% + .4rem);right:0;z-index:100;width:min(26rem,90vw);max-height:22rem;overflow:auto;padding:.35rem;border:1px solid var(--uif-border,#dfe3e8);border-radius:.6rem;background:var(--uif-surface-elevated,#fff);box-shadow:0 16px 38px rgba(16,24,40,.16)}.example-search-results a{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .65rem;border-radius:.4rem;color:var(--uif-text,#344054);text-decoration:none}.example-search-results a:hover,.example-search-results a:focus{background:var(--uif-surface-muted,#eef6fd)}.example-search-results a span,.example-search-empty{color:var(--uif-text-muted,#667085);font-size:.75rem}.example-search-empty{display:block;padding:.65rem}@media(max-width:64rem){.example-search{order:20;width:100%}}`;
-  document.head.append(style);
+  if (document.querySelector('link[data-example-nav-styles]')) return;
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = new URL('./example-nav.css', import.meta.url).href;
+  document.head.append(stylesheet);
 }
 
 installNavigationStyles();

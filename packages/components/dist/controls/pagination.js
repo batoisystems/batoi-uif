@@ -1,6 +1,1 @@
-import {
-  initPagination
-} from "../chunk-LXF454GS.js";
-export {
-  initPagination
-};
+import{a}from"../chunk-IQCRDMEK.js";export{a as initPagination};

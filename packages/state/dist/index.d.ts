@@ -98,6 +98,7 @@ declare function createAdvancedStore<T extends State>(initialState: T, options?:
     bind(root?: ParentNode): void;
     destroy(): void;
 };
+/** @deprecated Use createArtifactStore. */
 declare function createMicroAppStore<T extends State>(initialState: T, options?: MicroAppStoreOptions): {
     set(path: string, value: unknown): void;
     update(path: string, updater: (value: unknown) => unknown): void;

@@ -1,6 +1,1 @@
-import {
-  initCommandMenu
-} from "../chunk-WONA23WR.js";
-export {
-  initCommandMenu
-};
+import{a}from"../chunk-JHW4NZRN.js";export{a as initCommandMenu};

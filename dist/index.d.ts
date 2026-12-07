@@ -464,6 +464,7 @@ interface MicroAppPermissionsManifest {
     ai?: boolean;
     mcp?: boolean;
 }
+/** @deprecated Legacy UIF manifest. Use application configuration and UIF Net connectors. */
 interface MicroAppManifest {
     name: string;
     type: 'micro-app';
@@ -503,9 +504,13 @@ interface MicroAppConnectorWorkflow {
     permission: 'local' | 'allowed' | 'blocked';
     reason?: string;
 }
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function validateMicroAppManifest(input: unknown): MicroAppManifestResult;
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function parseMicroAppManifest(input: unknown): MicroAppManifest;
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function listMicroAppConnectorWorkflows(manifest: MicroAppManifest): MicroAppConnectorWorkflow[];
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function validateMicroAppConnectorWorkflows(manifest: MicroAppManifest): MicroAppManifestIssue[];
 
 interface UIFMigrationRule {
@@ -10937,6 +10942,7 @@ declare function createAdvancedStore<T extends State>(initialState: T, options?:
     bind(root?: ParentNode): void;
     destroy(): void;
 };
+/** @deprecated Use createArtifactStore. */
 declare function createMicroAppStore<T extends State>(initialState: T, options?: MicroAppStoreOptions): {
     set(path: string, value: unknown): void;
     update(path: string, updater: (value: unknown) => unknown): void;

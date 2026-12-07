@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createLocalStore, createSyncQueue } from './index.js';
 
-describe('local Micro App storage', () => {
+describe('local application storage', () => {
   it('stores, exports, and imports namespaced values', async () => {
     const store = createLocalStore({ namespace: 'test-local', driver: 'memory' });
 

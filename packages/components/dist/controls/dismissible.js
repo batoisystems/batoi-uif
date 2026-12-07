@@ -1,7 +1,1 @@
-import {
-  initDismissible
-} from "../chunk-JQVVGPRO.js";
-import "../chunk-TH7UJRFA.js";
-export {
-  initDismissible
-};
+import{a}from"../chunk-XSR4TZPT.js";import"../chunk-35FF74JZ.js";export{a as initDismissible};

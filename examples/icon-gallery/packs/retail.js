@@ -7,7 +7,7 @@ const pack = definePack("retail", "Retail and e-commerce", "Industry", "domain",
   "drawer-reconciliation": "M4 7h16v12H4zm0 4h16m-11 4h6m-8-8 1-3h8l1 3",
   "curbside-pickup": "M3 15l2-5h9l2 5v3H3zm2 3v2m9-2v2m-9-5h9m3-7h4m-2-2 2 2-2 2",
   "return-to-store": "M4 9h16l-2-5H6zm1 0v11h14V9m-4 5H9m2-2-2 2 2 2",
-  "refund-to-card": "M3 5h18v14H3zm0 4h18m-6 5H8m2-2-2 2 2 2",
+  "refund-to-card": "M4 11h16v8H4Zm0 4h16M12 3v6m-2.5-2.5L12 9l2.5-2.5M7 17h3",
   "retail-size-guide": "M4 5h16v14H4zm4 4v6m4-6v3m4-3v6m-9-3h10",
   "cycle-count": "M5 8l7-4 7 4-7 4zm0 0v8l7 4 7-4V8m-7 4v8m-8-6a4 4 0 0 1 4 4m-4-3v3h3",
 }, {

@@ -1,7 +1,1 @@
-import {
-  initTabs
-} from "../chunk-NOJAAGTR.js";
-import "../chunk-TH7UJRFA.js";
-export {
-  initTabs
-};
+import{a}from"../chunk-4EV3UDVB.js";import"../chunk-35FF74JZ.js";export{a as initTabs};

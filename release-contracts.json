@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "4.1.0",
+  "version": "4.2.0",
   "packages": {
     "actions": {
       "name": "@batoi/uif-actions",
@@ -1443,6 +1443,7 @@
       "uif-table-sticky-head",
       "uif-table-summary",
       "uif-table-toolbar",
+      "uif-table-widths",
       "uif-table-widths-adjusted",
       "uif-table-wrap",
       "uif-tabs",

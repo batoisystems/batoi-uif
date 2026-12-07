@@ -190,7 +190,7 @@
 .example-tabs a[aria-current='page'],
 .example-tabs a:hover {
   background: #e7f1fb;
-  color: #0b72bd;
+  color: #07598f;
 }
 
 .chart-workbench {
@@ -217,6 +217,15 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
+}
+
+.chart-workbench-actions [data-uif-icon],
+.chart-code-head [data-uif-icon] {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
 }
 
 .chart-workbench-head h2,
@@ -246,6 +255,10 @@
   padding: 1.15rem;
 }
 
+.chart-workbench-grid > * {
+  min-inline-size: 0;
+}
+
 .chart-options {
   display: grid;
   align-content: start;
@@ -265,6 +278,7 @@
 }
 
 .chart-options select {
+  inline-size: 100%;
   min-height: 2.45rem;
   padding: 0.4rem 0.6rem;
   border: 1px solid #cfd8e3;
@@ -1350,10 +1364,6 @@
     justify-content: flex-start;
   }
 
-  .chart-workbench-grid {
-    grid-template-columns: 1fr;
-  }
-
   .example-grid,
   .example-chart-grid,
   .component-grid,
@@ -1386,5 +1396,11 @@
 
   .component-main-actions {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 60rem) {
+  .chart-workbench-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

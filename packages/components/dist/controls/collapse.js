@@ -1,6 +1,1 @@
-import {
-  initCollapse
-} from "../chunk-L5D2MLK3.js";
-export {
-  initCollapse
-};
+import{a}from"../chunk-WL3BBNKD.js";export{a as initCollapse};

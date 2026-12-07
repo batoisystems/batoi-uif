@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Batoi UIF RAD CRUD</title>
+    <link rel="icon" href="../../docs/assets/logo/uif-color.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../dist/uif.css">
     <link rel="stylesheet" href="../shared/app-showcase.css">
   </head>
@@ -53,8 +54,21 @@
               <div class="app-actions"><button class="app-copy" type="button" data-uif-action="toast" data-uif-message="Example action triggered" data-uif-type="success"><span data-uif-icon="play"></span>Run action</button><button class="app-copy is-primary" type="button" data-example-copy><span data-uif-icon="copy"></span>Copy starter</button></div>
             </section>
             
-            <section class="app-card"><div class="app-card-head"><div><h2>Customers</h2><p>Modal-ready row actions and guarded deletes.</p></div><button class="app-copy is-primary" type="button" data-uif-action="open" data-uif-target="#add-customer">Add customer</button></div><div class="app-mini-list"><div class="app-mini-row"><span>Ada Lovelace</span><span><button class="app-copy" type="button">Edit</button> <button class="app-copy" type="button" data-uif-confirm="Delete customer?">Delete</button></span></div><div class="app-mini-row"><span>Grace Hopper</span><span><button class="app-copy" type="button">Edit</button></span></div></div></section>
-            <div id="add-customer" data-uif="modal" hidden><form class="app-card" data-uif="form" data-uif-validate="false"><h2>Add customer</h2><label class="uif-field">Name <input class="uif-input"></label><button class="uif-btn app-btn-primary" type="button">Save</button></form></div>
+            <section class="app-card">
+              <h2>Customers</h2>
+              <p>This static demo adds sample rows for this page only. For server submission and partial responses, see the <a href="../v4-rad/">RAD profile example</a>.</p>
+              <button class="app-copy is-primary" id="customer-add" type="button" data-uif-action="open" data-uif-target="#add-customer" disabled>Add customer</button>
+              <ul id="customers"><li>Ada Lovelace</li><li>Grace Hopper</li></ul>
+              <p id="customer-status" role="status"></p>
+            </section>
+            <div id="add-customer" data-uif="modal" aria-labelledby="customer-form-title" hidden>
+              <form class="app-card" id="customer-form">
+                <h2 id="customer-form-title">Add customer</h2>
+                <label class="uif-field">Name <input name="name" class="uif-input" autocomplete="name" required maxlength="80"></label>
+                <button class="uif-btn app-btn-primary" type="submit">Add sample row</button>
+                <button class="uif-btn" type="button" data-uif-action="close">Cancel</button>
+              </form>
+            </div>
           </div>
 
           <aside class="app-builder" aria-label="Tweak and copy this example">
@@ -86,7 +100,11 @@
               </select>
             </label>
             <label>Starter markup
-              <textarea readonly data-example-code>&lt;button data-uif-action=&quot;open&quot; data-uif-target=&quot;#add-customer&quot;&gt;Add customer&lt;/button&gt;</textarea>
+              <textarea readonly data-example-code>&lt;!-- Serve a real POST /customers route with server-side validation and CSRF protection. --&gt;
+&lt;form method="post" action="/customers"&gt;
+  &lt;label&gt;Name &lt;input name="name" required maxlength="80" autocomplete="name"&gt;&lt;/label&gt;
+  &lt;button type="submit"&gt;Save customer&lt;/button&gt;
+&lt;/form&gt;</textarea>
             </label>
             <div class="app-builder-actions">
               <button class="app-copy is-primary" type="button" data-example-copy><span data-uif-icon="copy"></span>Copy code</button>
@@ -97,6 +115,7 @@
       </div>
     </main>
     <script type="module" src="../shared/app-showcase.js"></script>
+    <script type="module" src="./customer-demo.js"></script>
       <script type="module" src="../shared/example-nav.js"></script>
   </body>
 </html>

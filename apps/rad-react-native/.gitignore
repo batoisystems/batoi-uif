@@ -1,0 +1,15 @@
+/dist/
+/vendor/bundle/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.cxx/
+**/.idea/
+**/local.properties
+**/Pods/
+**/xcuserdata/
+**/DerivedData/
+**/.xcode.env.local
+*.jsbundle
+*.keystore
+*.jks

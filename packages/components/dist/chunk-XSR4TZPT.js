@@ -1,0 +1,1 @@
+import{d as o}from"./chunk-35FF74JZ.js";import{hide as c}from"@batoi/uif-effects";function m(t){let e=()=>{c(t),t.dataset.uifState="closed"},n=i=>{o(i)?.closest("[data-uif-action]")?.dataset.uifAction==="close"&&e()};return t.addEventListener("click",n),{destroy:()=>t.removeEventListener("click",n),close:e}}export{m as a};

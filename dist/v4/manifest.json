@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contractVersion": 4,
-  "frameworkVersion": "4.1.0",
+  "frameworkVersion": "4.2.0",
   "compression": {
     "gzipLevel": 6,
     "brotliQuality": 11,
@@ -15,16 +15,16 @@
       "integrity": "sha384-MF0Y4L4VcX5iXBpVXb1JjTXkgRgdf8TrURFGoseN6j1y4qzVMxPkXWhxxiIFyYxy"
     },
     "web.js": {
-      "bytes": 32676,
-      "gzip": 10397,
-      "brotli": 9269,
-      "integrity": "sha384-bhldN8ZFH3oHszNmTvz1bzUDbZ6LKLYC+W3frb47/UrqVfn/wHjvsMh1mCLdPWPr"
+      "bytes": 32928,
+      "gzip": 10490,
+      "brotli": 9380,
+      "integrity": "sha384-ZdDnaY3fmK/JYPBNauj4uFLaTeKCsoC+mClsxaOoptBsebelHGcIMear/90aYFEs"
     },
     "rad.js": {
-      "bytes": 72101,
-      "gzip": 22212,
-      "brotli": 19736,
-      "integrity": "sha384-/vVJ2LXbpTAHn9WHznlBbVSuz/lO1XLo+Qndim+C5vk3OW9Pqc2nHMinqx/h7BfM"
+      "bytes": 74525,
+      "gzip": 22986,
+      "brotli": 20404,
+      "integrity": "sha384-WMRDr7tz0OT2gRmM0uBkMGTZiQZ+vZOKtdYNpfxHgOk627+8JKuEZRTGio3WV17v"
     },
     "mobile.js": {
       "bytes": 29235,
@@ -33,10 +33,10 @@
       "integrity": "sha384-Cma23aIFie26igBkepBSzh8OWsLzqIwqQn2/2croFvPxlj+UK+NW5jKc165gaejo"
     },
     "desktop.js": {
-      "bytes": 33298,
-      "gzip": 10627,
-      "brotli": 9450,
-      "integrity": "sha384-jMdxdbFlmdbCRuwRKnu+eB7nrFqe7ng4ePhOWORBxpnjQieWHS1XBooY4VmCQl4Z"
+      "bytes": 33550,
+      "gzip": 10719,
+      "brotli": 9551,
+      "integrity": "sha384-kH5sGAgPprFkGXvQdY0WvrCAMOqNBWYogHOCd6j4XKA37+VwirP4h6fxkoK1MLGb"
     },
     "foundation.css": {
       "bytes": 26657,
@@ -57,10 +57,10 @@
       "integrity": "sha384-c0DLFZdecinS5mnBy7YijNYIGusOpuYKWxjxAvdtrIdZkYQ+xcwRPjQ/u1l8bgsq"
     },
     "rad.css": {
-      "bytes": 52489,
-      "gzip": 9748,
-      "brotli": 8403,
-      "integrity": "sha384-imH+XjYuW+ZE16uUNZKWU5ebmq67wv16SqsQCWNKVWD6EGXcVAAl5jigXm3/i/Z2"
+      "bytes": 52677,
+      "gzip": 9802,
+      "brotli": 8478,
+      "integrity": "sha384-gYmnSNXvAZmuj0Ti3/DbF5dTOlj4LFQM7K70f6bQBZSdnMaBBQ0vEnIUMVeOkdFr"
     },
     "mobile.css": {
       "bytes": 46136,
@@ -75,10 +75,10 @@
       "integrity": "sha384-V6LX4pimtvwuEVREz7zk3d/FbsdxedBnyMxK0CpDP4bpx40Aye24SpSFxlqW2Bsh"
     },
     "full.css": {
-      "bytes": 95291,
-      "gzip": 15796,
-      "brotli": 13358,
-      "integrity": "sha384-+xwOx2mh8awhSZ/rb0NPDNcIyrhcMHX0zoYJz/lPBwV5W/TWCV8MkIPtANGXOgea"
+      "bytes": 95479,
+      "gzip": 15848,
+      "brotli": 13435,
+      "integrity": "sha384-b1Xr/Xigr53q/4b7Y/Bu3BHq86uDotryFuLiKhBaAaGfdDnX/BBjM+k5r6xCf5xS"
     }
   },
   "consumers": {
@@ -157,9 +157,9 @@
       "css": "web.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 10397,
+        "javascript": 10490,
         "css": 8725,
-        "total": 19122
+        "total": 19215
       }
     },
     "rad": {
@@ -207,9 +207,9 @@
       "css": "rad.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 22212,
-        "css": 9748,
-        "total": 31960
+        "javascript": 22986,
+        "css": 9802,
+        "total": 32788
       }
     },
     "mobile": {
@@ -294,9 +294,9 @@
       "css": "desktop.css",
       "initialRequests": 2,
       "gzipBytes": {
-        "javascript": 10627,
+        "javascript": 10719,
         "css": 9685,
-        "total": 20312
+        "total": 20404
       }
     }
   },

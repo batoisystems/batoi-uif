@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Batoi UIF Table Scenarios</title>
+    <link rel="icon" href="../../docs/assets/logo/uif-color.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../dist/uif.css">
     <link rel="stylesheet" href="../shared/example.css">
+    <link rel="stylesheet" href="../shared/example-nav.css" data-example-nav-styles>
     <style>
       .table-scenarios-page {
         background: #f4f6f8;
@@ -17,7 +19,12 @@
 
       .table-grid {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
+      }
+
+      .table-card-head .uif-badge {
+        color: #344054;
       }
 
       .table-card {
@@ -154,12 +161,20 @@
             <img class="example-uif-logo" src="../../docs/assets/logo/uif-color.svg" alt="Batoi UIF" width="32" height="32">
             <span><strong>Batoi UIF</strong><span>Examples · Tables</span></span>
           </a>
-          <div class="example-actions">
-            <a class="example-pill" href="../"><span data-uif-icon="home"></span>All examples</a>
-            <a class="example-pill" href="../component-gallery/"><span data-uif-icon="grid"></span>Components</a>
-            <a class="example-pill" href="../rad-crud/"><span data-uif-icon="table"></span>RAD CRUD</a>
-            <a class="example-pill is-primary" href="../../dist/uif.esm.js"><span data-uif-icon="download"></span>Distribution</a>
-          </div>
+          <nav class="example-actions" data-example-nav-static aria-label="Example navigation">
+            <a class="example-pill" href="../"><span data-uif-icon="home" aria-hidden="true"></span>All examples</a>
+            <a class="example-pill" href="../professional-showcase/"><span data-uif-icon="dashboard" aria-hidden="true"></span>Showcase</a>
+            <a class="example-pill" href="../component-gallery/"><span data-uif-icon="grid" aria-hidden="true"></span>Components</a>
+            <a class="example-pill" href="../rich-editor/"><span data-uif-icon="edit" aria-hidden="true"></span>Rich editor</a>
+            <a class="example-pill" href="../markdown-editor/"><span data-uif-icon="document" aria-hidden="true"></span>Markdown</a>
+            <form class="example-search" role="search">
+              <label class="uif-sr-only" for="example-search-input">Search examples and components</label>
+              <input id="example-search-input" type="text" role="combobox" aria-autocomplete="list" placeholder="Search examples and components" autocomplete="off" aria-controls="example-search-results" aria-expanded="false">
+              <div id="example-search-results" class="example-search-results" role="listbox" aria-label="Matching examples and components" hidden></div>
+              <div class="example-search-empty" role="status"></div>
+            </form>
+            <button class="example-pill" type="button" data-example-theme-toggle aria-label="Use dark theme" aria-pressed="false"><span data-uif-icon="spark" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          </nav>
         </header>
 
         <section class="example-hero">
@@ -189,7 +204,7 @@
               <div>
                 <div class="example-eyebrow">Scenario 1</div>
                 <h2 id="local-accounts-heading">Local account register</h2>
-                <p>Search, filter, or sort this striped table. Drag column dividers, or focus a divider and use the arrow keys.</p>
+                <p>Drag the divider at the end of a header to resize that column. Press Escape to cancel a drag, or use the arrow keys on the divider. Open Column widths to resize without dragging, or use Reset to restore the default widths.</p>
               </div>
               <span class="uif-badge uif-badge-info">Local mode</span>
             </div>
@@ -208,10 +223,10 @@
                 <caption class="uif-sr-only">Local accounts with sortable typed columns</caption>
                 <thead>
                   <tr>
-                    <th data-uif-sort="account" data-uif-label="Account" data-uif-priority="1">Account</th>
-                    <th data-uif-sort="arr" data-uif-type="currency" data-uif-label="ARR" data-uif-align="end" data-uif-priority="2">ARR</th>
-                    <th data-uif-sort="renewal" data-uif-type="date" data-uif-label="Renewal" data-uif-priority="3">Renewal</th>
-                    <th data-uif-sort="status" data-uif-label="Status" data-uif-priority="1">Status</th>
+                    <th data-uif-sort="account" data-uif-label="Account">Account</th>
+                    <th data-uif-sort="arr" data-uif-type="currency" data-uif-label="ARR" data-uif-align="end">ARR</th>
+                    <th data-uif-sort="renewal" data-uif-type="date" data-uif-label="Renewal">Renewal</th>
+                    <th data-uif-sort="status" data-uif-label="Status">Status</th>
                     <th data-uif-label="Owner">Owner</th>
                   </tr>
                 </thead>
@@ -340,7 +355,7 @@
               </div>
               <span class="uif-badge uif-badge-info">Server-friendly</span>
             </div>
-            <pre class="table-code"><code>&lt;form class="uif-table-toolbar" data-uif-table-controls="#users-table"&gt;
+            <pre class="table-code" tabindex="0" role="region" aria-label="RAD register markup example"><code>&lt;form class="uif-table-toolbar" data-uif-table-controls="#users-table"&gt;
   &lt;input class="uif-input" name="q" type="search" data-uif-table-filter="#users-table"&gt;
   &lt;select class="uif-input" name="status" data-uif-table-filter="#users-table" data-uif-filter-column="status" data-uif-filter-op="equals"&gt;...&lt;/select&gt;
   &lt;button type="button" data-uif-table-reset="#users-table"&gt;Reset&lt;/button&gt;

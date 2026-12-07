@@ -463,9 +463,22 @@ describe('charts', () => {
     });
     expect(html).toContain('role="img"');
     expect(html).toContain('aria-roledescription="chart"');
+    expect(html).toContain('aria-describedby');
     expect(html).toContain('Bookings');
     expect(html).toContain('Monthly bookings');
     expect(html).toContain('uif-chart-data-table uif-sr-only');
+  });
+
+  it('exposes focusable chart marks instead of making them descendants of an image', () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderChart([{ label: 'Jan', value: 10 }], {
+      type: 'bar',
+      label: 'Bookings',
+      focusable: true,
+    });
+    const chart = host.querySelector('svg[role="group"]');
+    expect(chart?.querySelector('[role="button"][tabindex="0"]')?.getAttribute('aria-label'))
+      .toContain('Jan');
   });
 
   it('supports named palettes', () => {

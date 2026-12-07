@@ -191,6 +191,10 @@ export function clearErrors(formEl: HTMLFormElement): void {
 }
 
 export function showErrors(formEl: HTMLFormElement, errors: FormErrors): void {
+  renderErrors(formEl, errors, true);
+}
+
+function renderErrors(formEl: HTMLFormElement, errors: FormErrors, announce: boolean): void {
   Object.entries(normalizedErrors(errors)).forEach(([name, messages]) => {
     const field = formEl.elements.namedItem(name);
     const fieldEl = field instanceof HTMLElement ? field : formEl.querySelector<HTMLElement>(`#${cssEscape(name)}`);
@@ -199,7 +203,7 @@ export function showErrors(formEl: HTMLFormElement, errors: FormErrors): void {
     msg.className = 'uif-error';
     msg.id = `${ensureFieldId(fieldEl, name)}-error`;
     msg.textContent = messages[0] ?? 'Invalid value';
-    msg.setAttribute('role', 'alert');
+    if (announce) msg.setAttribute('role', 'alert');
     fieldEl.setAttribute('aria-invalid', 'true');
     const describedBy = new Set((fieldEl.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean));
     describedBy.add(msg.id);
@@ -209,26 +213,43 @@ export function showErrors(formEl: HTMLFormElement, errors: FormErrors): void {
 }
 
 export function showErrorSummary(formEl: HTMLFormElement, errors: FormErrors): HTMLElement | null {
+  return renderErrorSummary(formEl, errors, false);
+}
+
+function renderErrorSummary(formEl: HTMLFormElement, errors: FormErrors, focus: boolean): HTMLElement | null {
   const entries = Object.entries(normalizedErrors(errors));
   if (!entries.length) return null;
   const summary = document.createElement('div');
   summary.className = 'uif-error-summary';
-  summary.setAttribute('role', 'alert');
   const heading = document.createElement('strong');
   heading.textContent = `Please correct ${entries.length} field${entries.length === 1 ? '' : 's'}.`;
+  if (focus) {
+    summary.tabIndex = -1;
+    summary.setAttribute('role', 'group');
+    summary.setAttribute('aria-label', heading.textContent);
+  } else summary.setAttribute('role', 'alert');
   const list = document.createElement('ul');
   entries.forEach(([name, messages]) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     const field = formEl.elements.namedItem(name);
-    const fieldEl = field instanceof HTMLElement ? field : queryTarget(`#${cssEscape(name)}`);
-    link.href = `#${fieldEl ? ensureFieldId(fieldEl, name) : cssEscape(name)}`;
+    const fieldEl = field instanceof HTMLElement ? field
+      : field instanceof RadioNodeList && field.item(0) instanceof HTMLElement ? field.item(0) as HTMLElement
+        : formEl.querySelector<HTMLElement>(`#${cssEscape(name)}`);
     link.textContent = messages[0] ?? 'Invalid value';
-    item.append(link);
+    if (fieldEl) {
+      link.href = `#${encodeURIComponent(ensureFieldId(fieldEl, name))}`;
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        fieldEl.focus();
+      });
+      item.append(link);
+    } else item.textContent = link.textContent;
     list.append(item);
   });
   summary.append(heading, list);
   formEl.prepend(summary);
+  if (focus) summary.focus();
   return summary;
 }
 
@@ -258,7 +279,8 @@ export async function validateFormAsync(formEl: HTMLFormElement): Promise<FormEr
 
 function setFormState(formEl: HTMLFormElement, state: 'idle' | 'submitting' | 'success' | 'error', detail: Record<string, unknown> = {}): void {
   formEl.dataset.uifState = state;
-  formEl.toggleAttribute('aria-busy', state === 'submitting');
+  if (state === 'submitting') formEl.setAttribute('aria-busy', 'true');
+  else formEl.removeAttribute('aria-busy');
   emit(`uif:form-${state}`, { form: formEl, ...detail }, formEl);
 }
 
@@ -349,8 +371,8 @@ function mountForm(formEl: HTMLFormElement, scope?: ScopedFormOptions): FormCont
       }
       if (destroyed || operation !== revision) return;
       if (Object.keys(errors).length) {
-        showErrors(formEl, errors);
-        showErrorSummary(formEl, errors);
+        renderErrors(formEl, errors, false);
+        renderErrorSummary(formEl, errors, true);
         setFormState(formEl, 'error', { errors });
         return;
       }
@@ -384,8 +406,8 @@ function mountForm(formEl: HTMLFormElement, scope?: ScopedFormOptions): FormCont
         swap(target, result, mode, scope);
       } else if (result?.errors) {
         const errors = normalizedErrors(result.errors);
-        showErrors(formEl, errors);
-        showErrorSummary(formEl, errors);
+        renderErrors(formEl, errors, false);
+        renderErrorSummary(formEl, errors, true);
         setFormState(formEl, 'error', { errors });
         return;
       } else if (result?.html !== undefined) {

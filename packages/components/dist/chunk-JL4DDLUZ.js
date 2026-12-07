@@ -1,0 +1,1 @@
+function i(t){let e=t.querySelector('input[type="file"]'),n=t.querySelector('[data-uif-role="file-list"]'),o=()=>{!n||!e||(n.textContent=Array.from(e.files||[]).map(r=>r.name).join(", "))};return e?.addEventListener("change",o),{destroy:()=>e?.removeEventListener("change",o)}}export{i as a};

@@ -10,7 +10,7 @@ Batoi UIF is a dependency-free frontend application interface framework for serv
 
 It is designed as the frontend foundation for Batoi RAD and as a future open-source framework for HTML-first applications that need app-like behavior without shipping a large runtime stack.
 
-> Stable release: **Batoi UIF 4.1.0**. The 3.1-compatible facade remains available.
+> Stable release: **Batoi UIF 4.2.0**. The 3.1-compatible facade remains available.
 
 ## UIF 4 selective runtime
 
@@ -69,7 +69,7 @@ Classic script usage:
 
 For PHP, RAD, and other server-rendered pages, `BatoiUIF.autoStart()` initializes common `data-uif` components, forms, editors, tables, charts, icons, animations, typed text, event actions, RAD AJAX actions, realtime regions, push controls, mobile shells, AI actions, and MCP approval widgets without a bundler.
 
-The same distribution files can also power **Micro Apps**: self-contained, client-only applications built with static HTML, Batoi UIF CSS/JS, browser APIs, and optional local persistence. Import the ES module from `dist/uif.esm.js`, use `createMicroAppStore()` for local persistence, undo/redo, reset, and JSON import/export, and render charts/icons/components directly in static HTML.
+For browser-local state, `createArtifactStore()` provides persistence, undo/redo, reset, and JSON import/export. The [Local Operations Board](examples/local-operations-board/) demonstrates these features with UIF components and charts.
 
 ## Positioning
 
@@ -222,30 +222,22 @@ Reference docs:
 - `docs/data-uif-registry.md` lists the canonical declarative `data-uif-*` surface.
 - `docs/accessibility.md` documents component keyboard, ARIA, focus, overlay, and manual QA expectations.
 - `docs/chart-compatibility.md` documents native chart support, Flint-compatible mappings, unsupported chart behavior, and chart QA/release checks.
-- `docs/micro-app-connectors.md` documents Micro App manifest connector workflows and network permission checks.
 - `docs/utility-migration-matrix.md` documents curated utilities, Bootstrap/Tailwind migration snippets, and feature coverage.
 - `docs/rad-workspace-migration.md` shows how RAD workspace shells, registers, manage forms, analytics routes, and editor routes can move to UIF without Bootstrap, jQuery, Chart.js, Bootstrap Table, or Summernote.
 - `docs/security.md` explains the trusted HTML boundary, safe text rendering, and AI/MCP server-side governance model.
 - `docs/editors.md` documents the rich HTML and Markdown profiles, parser diagnostics, keyboard behavior, and governed upload hooks.
 
-### Micro App
+### Portable RAD job pilot
 
-```html
-<link rel="stylesheet" href="./dist/uif.css" />
-<script type="module">
-  import { createMicroAppStore, initChart, mountIcons } from './dist/uif.esm.js';
+Build one copy of the inspection-job app for Batoi UIF’s native renderer, Capacitor, or React Native using the [RAD job app starter](apps/rad-starter/).
 
-  const store = createMicroAppStore(
-    { tasks: [{ label: 'Ship demo', done: false }] },
-    { persist: 'local', key: 'demo-micro-app' },
-  );
+The [selected RAD example](examples/v4-rad/) includes an experimental job list and edit form. Typed screen descriptions, validation, and the job client are independent of the browser. The web renderer uses semantic HTML and UIF styles. The example saves edits in memory for the current page session.
 
-  store.push('tasks', { label: 'Export JSON', done: false });
-  console.log(store.exportJSON());
-</script>
-```
+The [Capacitor host](apps/rad-capacitor/) packages the same workflow as an offline iOS and Android sample and keeps saved job titles on the device.
 
-See `examples/micro-app-dashboard/` for a copy-ready static Micro App with local persistence, undo/redo, reset, JSON import/export, connector workflow summaries, icons, and charts.
+The [React Native host](apps/rad-react-native/) renders the same screen definitions as native iOS and Android views. It uses the shared job controller and validation with local storage for sample edits.
+
+The [Batoi UIF native host](apps/rad-native/) runs the shared job app and validation in an embedded JavaScript engine. Batoi’s renderers build UIKit and Android Views from the shared screen definitions and persist sample edits on the device.
 
 ### Rich HTML and Markdown editor
 

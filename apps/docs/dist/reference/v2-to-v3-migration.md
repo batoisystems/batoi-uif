@@ -26,7 +26,7 @@ configureCompatibility({ mode: 'v3' });
 - Replace semicolon-delimited `data-uif-options` with JSON objects.
 - Replace pipe-delimited typed-text strings with JSON arrays.
 - Register exact origin and path capabilities for every intentional cross-origin request; markup cannot grant a capability.
-- Configure application, tenant, and principal storage partitions before persisting preferences or Micro App state, and clear the active partition during sign-out.
+- Configure application, tenant, and principal storage partitions before persisting preferences or application state, and clear the active partition during sign-out.
 - Configure locale hooks and verify logical-direction layouts in both LTR and RTL.
 - Treat unknown Agent Interaction Envelope versions and incomplete tool reviews as unavailable; refresh them from the governed server.
 - Move production imports from the all-in-one compatibility bundle to the smallest package or curated profile that expresses the application purpose.

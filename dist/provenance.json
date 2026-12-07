@@ -4,37 +4,37 @@
     {
       "name": "dist/index.d.ts",
       "digest": {
-        "sha256": "a3bdcc01bfc262205572ab5d43d2abe4444758e3b092442c6c98e6bd650d7983"
+        "sha256": "2999903f1210e4580a884238e95bdc78138f590032efdd46cbaab9ddaae3156e"
       }
     },
     {
       "name": "dist/index.global.js",
       "digest": {
-        "sha256": "dbb2118347c28ab4172405a768fb7c6df02777e76db5259027ab1a1b011e8ad3"
+        "sha256": "0b43dcf8fd9656190ef8228e6f5796d8599cb6442d0d39681a303dcd2dd087ac"
       }
     },
     {
       "name": "dist/index.js",
       "digest": {
-        "sha256": "6e9e4e218c043ec9272b81572378565d984976d0667456cd3227ad513c11bdf5"
+        "sha256": "d45581d2e5d3bd711609d2436a5690256ce081ec9138c182b4740ae3de54af3c"
       }
     },
     {
       "name": "dist/uif.css",
       "digest": {
-        "sha256": "1c51b3aab67181b8a4174c8c0ae7c8307207fe2bee473f489e297a895dbece8c"
+        "sha256": "802b231857e76503d713b37b4de9cc453e82f0f1da46356a8b216644ffae4d64"
       }
     },
     {
       "name": "dist/uif.esm.js",
       "digest": {
-        "sha256": "6e9e4e218c043ec9272b81572378565d984976d0667456cd3227ad513c11bdf5"
+        "sha256": "d45581d2e5d3bd711609d2436a5690256ce081ec9138c182b4740ae3de54af3c"
       }
     },
     {
       "name": "dist/uif.iife.js",
       "digest": {
-        "sha256": "dbb2118347c28ab4172405a768fb7c6df02777e76db5259027ab1a1b011e8ad3"
+        "sha256": "0b43dcf8fd9656190ef8228e6f5796d8599cb6442d0d39681a303dcd2dd087ac"
       }
     },
     {
@@ -46,7 +46,7 @@
     {
       "name": "dist/v4/desktop.js",
       "digest": {
-        "sha256": "3861bbaa147c9a32cc5f89153fd080fe5af661852930970109642f1cf8c2d411"
+        "sha256": "b014a816bbd51514d878ea9212fde06fffa791f3324f0dc3454aab046f117700"
       }
     },
     {
@@ -70,13 +70,13 @@
     {
       "name": "dist/v4/full.css",
       "digest": {
-        "sha256": "ce8e85902529ba334fd730e56cbfbadf863e61ee3573c580bede679f5a8542a5"
+        "sha256": "e087d3b39dd4aff0b1e072d553b09f73313320758c96aaf94c9c04493e2498b6"
       }
     },
     {
       "name": "dist/v4/manifest.json",
       "digest": {
-        "sha256": "5c8ac2c29cd294a86a1f804f6c22326864fa2fa66b594e021aa9d8c6f87663c0"
+        "sha256": "6aa551510ffc1f58196bec34552468dc2213b1dd502617ac3b17fb4ddee37311"
       }
     },
     {
@@ -94,13 +94,13 @@
     {
       "name": "dist/v4/rad.css",
       "digest": {
-        "sha256": "50619210602e0bd12c601ef85820f189d66e460f19f40bdb48bcad8c6c29dd7d"
+        "sha256": "4044d5359eaddd1aef28f4d2d2c71a0084fb3dc1309ffaf71ae8213c8f0f8d35"
       }
     },
     {
       "name": "dist/v4/rad.js",
       "digest": {
-        "sha256": "1ae17d7e39b51aab064bb8e54b1f64eaf100621b3d854166348b42382747cd21"
+        "sha256": "088e2775a205bfd96e8697f633332bff3100176a511724c4c4b7c988a4a65f33"
       }
     },
     {
@@ -160,7 +160,7 @@
     {
       "name": "dist/v4/web.js",
       "digest": {
-        "sha256": "adeaaed9df381570e0c740c6982a9921c6b00f77aad6b63e8164c3be6c7191be"
+        "sha256": "c1e61e8bd4aec45016fb54115a288dd21a5c5067c917041a7fcd84c2d3b618e4"
       }
     }
   ],
@@ -169,26 +169,26 @@
     "buildDefinition": {
       "buildType": "https://batoi.com/uif/npm-workspace-build/v1",
       "externalParameters": {
-        "version": "4.1.0",
+        "version": "4.2.0",
         "command": "npm run build"
       },
       "internalParameters": {
         "runtimeDependencies": "workspace-only",
         "sourceMaps": false,
-        "sourceInputCount": 184,
+        "sourceInputCount": 188,
         "sourceDigestFormat": "SHA-256 of sorted JSON relative-path to SHA-256 input map"
       },
       "resolvedDependencies": [
         {
           "uri": "file:package-lock.json",
           "digest": {
-            "sha256": "b623d3a85f4c45c2e78b097fc0a2772b34722785722d8ad62ac1e00082ad2a8a"
+            "sha256": "71faa50f29e564309b840bf27d5b09d24aabe9f85cca28ae55014b14299f8470"
           }
         },
         {
           "uri": "uif:workspace-build-inputs",
           "digest": {
-            "sha256": "94e941167e52417e48d960083e77373c76e967bb5face450571f775ba7c77192"
+            "sha256": "4fe3c3fb2af4df7155548a75a5032f28594781c63f62c2637bc05775479342a3"
           }
         }
       ]
@@ -198,7 +198,7 @@
         "id": "https://github.com/batoisystems/batoi-uif/.github/workflows/ci.yml"
       },
       "metadata": {
-        "invocationId": "batoi-uif-4.1.0",
+        "invocationId": "batoi-uif-4.2.0",
         "startedOn": null,
         "finishedOn": null
       }

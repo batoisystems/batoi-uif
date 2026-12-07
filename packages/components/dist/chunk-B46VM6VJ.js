@@ -1,0 +1,1 @@
+function e(t){return t.dataset.uif==="table"&&t.setAttribute("role",t.getAttribute("role")||"table"),t.dataset.uif==="nav"&&t.setAttribute("role",t.getAttribute("role")||"navigation"),{destroy:()=>{}}}export{e as a};

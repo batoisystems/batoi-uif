@@ -38,10 +38,14 @@ export function buildIndex(definitions, metadata, packs = []) {
     add(name, definition, metadata[name] ?? { category: 'core-ui' });
   }
   for (const pack of packs) {
-    for (const [name, info] of Object.entries(pack.icons)) {
+    for (const [name, info] of Object.entries(pack.icons ?? {})) {
       add(name, info, { category: pack.category, ...info, tags: [...pack.tags, ...(info.tags ?? [])] }, pack.id);
     }
   }
+  return indexEntries(entries, packs);
+}
+
+function indexEntries(entries, packs) {
   return entries.map((entry) => {
     const packIds = packs.filter((pack) => pack.id === entry.pack || pack.includes?.includes(entry.name)).map((pack) => pack.id);
     const keys = [entry.name, ...entry.alternateNames].map(normalize);
@@ -49,6 +53,15 @@ export function buildIndex(definitions, metadata, packs = []) {
     const haystack = [...keys, ...aliases, ...entry.categories, ...entry.tags, ...packIds].map(normalize).join(' ');
     return { ...entry, keys, normalizedAliases: aliases, haystack, packIds };
   });
+}
+
+/** Search preview metadata without importing any preview SVG modules. */
+export function buildPreviewIndex(packs) {
+  return indexEntries(packs.flatMap((pack) => (pack.entries ?? []).map((row) => {
+    const [name, category = pack.category, aliases = [], tags = [], status = 'preview'] = typeof row === 'string' ? [row] : row;
+    return { name, pack: pack.id, category, categories: new Set([category]), aliases,
+      tags: [...pack.tags, ...tags], alternateNames: [], status };
+  })), packs);
 }
 
 export function searchCatalog(index, query, { category = '', pack = '', status = 'available' } = {}) {

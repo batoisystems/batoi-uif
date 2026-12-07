@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-MRPBMYUJ.js";import{b as s}from"./chunk-35FF74JZ.js";function n(t){t.setAttribute("role",t.dataset.uifType==="danger"?"alert":"status"),t.dataset.uifState||s(t,!0);let e=o(t,{duration:Number(t.dataset.uifDuration)||void 0,dismissible:t.dataset.uifDismissible!=="false"});return{destroy:e,close:()=>{e(),t.remove()}}}export{n as a};

@@ -1,10 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { buildIndex, paginate, searchCatalog } from '../examples/icon-gallery/gallery-model.js';
+import { buildIndex, buildPreviewIndex, paginate, searchCatalog } from '../examples/icon-gallery/gallery-model.js';
+import { packs as packManifest } from '../examples/icon-gallery/pack-manifest.js';
 import { packs } from '../examples/icon-gallery/packs/index.js';
 import { definePack } from '../examples/icon-gallery/packs/define.js';
+import { refinedArtwork, withRefinedArtwork } from '../examples/icon-gallery/refined-artwork.js';
 import { iconMetadata, icons } from '../packages/icons/src/index.js';
 
 describe('icon gallery catalog', () => {
+  it('shows refined artwork without changing built-in keys, aliases or the 2,000-card count', () => {
+    const original = buildIndex(icons, iconMetadata, packs);
+    const updated = withRefinedArtwork(original);
+    expect(updated).toHaveLength(2000);
+    expect(updated.map(({ name, aliases, status }) => ({ name, aliases, status })))
+      .toEqual(original.map(({ name, aliases, status }) => ({ name, aliases, status })));
+    const fingerprints = updated.map(({ definition }) => JSON.stringify([
+      definition.viewBox ?? '0 0 24 24',
+      [].concat(definition.body).join('').replace(/>\s+</g, '><').trim(),
+    ]));
+    expect(new Set(fingerprints).size).toBe(2000);
+    for (const [name, definition] of Object.entries(refinedArtwork)) {
+      expect(Object.hasOwn(icons, name), name).toBe(true);
+      expect(searchCatalog(updated, name)[0]).toMatchObject({ name, definition, refined: true });
+      expect(original.find((entry) => entry.name === name)?.definition).not.toEqual(definition);
+    }
+  });
+
+  it('keeps lightweight preview metadata identical to the full artwork search index', () => {
+    const expected = buildIndex(icons, iconMetadata, packs);
+    const actual = [...buildIndex(icons, iconMetadata, packManifest), ...buildPreviewIndex(packManifest)];
+    expect(actual.map(({ definition: _definition, ...entry }) => entry))
+      .toEqual(expected.map(({ definition: _definition, ...entry }) => entry));
+    expect(JSON.stringify(packManifest)).not.toContain('<path');
+  });
+
   const drawn = { body: '<path d="M3 3h18"></path>' };
   const other = { body: '<path d="M6 6h12"></path>' };
   const baseline = { 'table-filter': drawn, 'filter-grid': drawn, filter: other };
@@ -75,12 +103,33 @@ describe('icon gallery catalog', () => {
         geometries.add(geometry);
       }
     }
-    expect(compoundCount).toBe(600);
+    // Twenty recipes from the original 600 now have purpose-drawn artwork.
+    expect(compoundCount).toBe(580);
     expect(searchCatalog(index, 'zebra stripes', { pack: 'table-analysis', status: 'preview' })[0]?.name).toBe('row-stripes');
     expect(searchCatalog(index, 'bill of materials', { pack: 'manufacturing' })[0]?.name).toBe('bill-of-materials');
     expect(searchCatalog(index, 'extension permission', { pack: 'platform-devices' })[0]?.name).toBe('extension-permission');
     expect(searchCatalog(index, 'edge cache', { pack: 'telecom-operations' })[0]?.name).toBe('edge-cache');
     expect(searchCatalog(index, '', { pack: 'batoi-marks' }).map((entry) => entry.name)).toEqual(['batoi', 'uif']);
+  });
+
+  it('keeps redesigned action variants searchable under their original preview keys', () => {
+    const index = buildIndex(icons, iconMetadata, packs);
+    const groups = [
+      ['governed-ai', 'agent-tool-consent', 'evidence-review', 'agent-run-cancel', 'agent-run-retry', 'agent-run-timeout'],
+      ['security-assurance', 'access-certification', 'key-revocation', 'privilege-escalation-review', 'secret-rotation'],
+      ['identity-privacy', 'enrollment-passkey', 'hardware-key-recovery', 'reauth-required', 'mfa-enforced'],
+      ['hq-reporting', 'report-period', 'report-schedule', 'report-overdue', 'report-approval-aging', 'report-reminder'],
+      ['forms-intake', 'form-field-required', 'form-field-optional', 'form-field-mask', 'form-field-hidden', 'form-field-default'],
+    ];
+    for (const [pack, ...names] of groups) {
+      const variants = names.map((name) => {
+        const entry = searchCatalog(index, name, { pack, status: 'preview' })[0];
+        expect(entry, name).toMatchObject({ name, pack, status: 'preview' });
+        expect(entry.definition.body).not.toContain(' transform=');
+        return entry.definition.body;
+      });
+      expect(new Set(variants).size).toBe(names.length);
+    }
   });
 
   it('rejects unknown motifs, trailing recipe segments, and attempts to replace a drawing', () => {

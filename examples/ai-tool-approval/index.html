@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Batoi UIF AI Tool Approval</title>
+    <link rel="icon" href="../../docs/assets/logo/uif-color.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../dist/uif.css">
     <link rel="stylesheet" href="../shared/app-showcase.css">
   </head>
@@ -48,7 +49,7 @@
               <div>
                 <div class="app-eyebrow">Live example</div>
                 <h2>Approval review</h2>
-                <p>Keep tool approval explicit, auditable, and server-mediated.</p>
+                <p>This is a simulation. Approvals and denials change this page only; no gateway, credentials, or privileged tools are used.</p>
               </div>
               <div class="app-actions"><button class="app-copy" type="button" data-uif-action="toast" data-uif-message="Example action triggered" data-uif-type="success"><span data-uif-icon="play"></span>Run action</button><button class="app-copy is-primary" type="button" data-example-copy><span data-uif-icon="copy"></span>Copy starter</button></div>
             </section>
@@ -59,6 +60,14 @@
             </section>
             <section class="app-card"><h2>Versioned Agent Envelope</h2><div id="tool-envelope"></div></section>
             <section class="app-card"><h2>Server-Mediated Review Flow</h2><div id="tool-review-flow"></div></section>
+            <section class="app-card" aria-labelledby="simulate-decision-heading">
+              <h2 id="simulate-decision-heading">Simulate a review decision</h2>
+              <div id="simulate-decision" hidden>
+                <button class="app-copy" type="button" value="approve">Simulate approval</button>
+                <button class="app-copy" type="button" value="deny">Simulate denial</button>
+              </div>
+              <p id="simulate-decision-result" role="status">Waiting for review.</p>
+            </section>
           </div>
 
           <aside class="app-builder" aria-label="Tweak and copy this example">
@@ -103,6 +112,17 @@
     <script type="module" src="../shared/app-showcase.js"></script>
     <script type="module">
       import { renderAgentToolEnvelope, renderToolReviewFlow } from '../../dist/uif.esm.js';
+
+      const decisions = document.querySelector('#simulate-decision');
+      const outcome = document.querySelector('#simulate-decision-result');
+      decisions.hidden = false;
+      decisions.addEventListener('click', (event) => {
+        const choice = event.target.closest('button');
+        if (!choice || !decisions.contains(choice)) return;
+        outcome.textContent = choice.value === 'approve'
+          ? 'Simulation approved. No tool was executed.'
+          : 'Simulation denied. No tool was executed.';
+      });
 
       renderAgentToolEnvelope(document.querySelector('#tool-envelope'), {
         version: 3,

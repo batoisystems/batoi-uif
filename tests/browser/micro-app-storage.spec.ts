@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('persists and transactionally upgrades bounded Micro App IndexedDB data', async ({ page }) => {
+test('persists and transactionally upgrades bounded IndexedDB data', async ({ page }) => {
   await page.goto('/tests/browser/editor.html');
   const result = await page.evaluate(async () => {
     const { createLocalStore } = await import('/packages/state/src/index.ts');

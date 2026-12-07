@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Batoi UIF Content Site</title>
+    <meta name="description" content="A Batoi UIF content example with readable HTML, article links, and native disclosures that work before JavaScript loads.">
+    <link rel="icon" href="../../docs/assets/logo/uif-color.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../dist/uif.css">
     <link rel="stylesheet" href="../shared/app-showcase.css">
   </head>
@@ -53,7 +55,16 @@
               <div class="app-actions"><button class="app-copy" type="button" data-uif-action="toast" data-uif-message="Example action triggered" data-uif-type="success"><span data-uif-icon="play"></span>Run action</button><button class="app-copy is-primary" type="button" data-example-copy><span data-uif-icon="copy"></span>Copy starter</button></div>
             </section>
             
-            <article class="app-card"><div class="app-eyebrow">Article</div><h2>Progressive Interfaces</h2><p>Server-rendered pages enhanced with Batoi UIF components can stay simple, fast, accessible, and copy-friendly.</p><button class="app-copy" type="button" data-uif-action="toast" data-uif-message="Article link copied"><span data-uif-icon="share"></span>Share</button></article><section class="app-card" data-uif="accordion"><button class="app-copy" data-uif-role="trigger" type="button">Read implementation notes</button><div data-uif-role="panel">Disclosure content can be progressively enhanced without changing the server-rendered baseline.</div></section>
+            <article class="app-card" id="progressive-interfaces">
+              <div class="app-eyebrow">Article</div>
+              <h2>Progressive Interfaces</h2>
+              <p>Server-rendered pages enhanced with Batoi UIF components can stay simple, fast, accessible, and copy-friendly.</p>
+              <a href="#progressive-interfaces">Link to this article</a>
+            </article>
+            <details class="app-card">
+              <summary>Read implementation notes</summary>
+              <p>Use a native disclosure for content that must remain reachable without JavaScript.</p>
+            </details>
           </div>
 
           <aside class="app-builder" aria-label="Tweak and copy this example">

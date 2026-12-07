@@ -2,6 +2,88 @@ import { describe, expect, it, vi } from 'vitest';
 import { filterElements, filterTable, goToPage, initDeclarativeFilters, initScopedTable, initTable, loadRemoteTable, selectedRows, setTableState, sortTable } from './index.js';
 
 describe('table', () => {
+  it.each(['ltr', 'rtl'])('drags a column divider independently of sorting in %s', (direction) => {
+    document.body.innerHTML = `
+      <table data-uif-resizable="true" style="direction: ${direction}">
+        <thead><tr><th data-uif-sort="name">Name</th><th>Role</th></tr></thead>
+        <tbody><tr><td>Beta</td><td>Editor</td></tr><tr><td>Alpha</td><td>Author</td></tr></tbody>
+      </table>`;
+    const table = document.querySelector('table')!;
+    table.querySelectorAll('th').forEach((cell) => {
+      vi.spyOn(cell, 'getBoundingClientRect').mockReturnValue({ width: 100 } as DOMRect);
+    });
+    const controller = initTable(table);
+    const divider = table.querySelector<HTMLElement>('[role="separator"]')!;
+    const motion = (distance: number) => 200 + distance * (direction === 'rtl' ? -1 : 1);
+    const send = (target: EventTarget, type: string, clientX: number, pointerId = 1) =>
+      target.dispatchEvent(new PointerEvent(type, { pointerId, clientX, button: 0, bubbles: true, cancelable: true }));
+
+    send(divider, 'pointerdown', 200);
+    send(document.body, 'pointerup', 200);
+    divider.click();
+    expect(table.querySelector('colgroup')).toBeNull();
+    expect(table.querySelector('th')?.getAttribute('aria-sort')).toBe('none');
+
+    send(divider, 'pointerdown', 200);
+    expect(divider.classList.contains('is-resizing')).toBe(true);
+    send(document.body, 'pointermove', motion(80), 2);
+    expect(table.querySelector('colgroup')).toBeNull();
+    send(document.body, 'pointermove', motion(30));
+    expect(divider.getAttribute('aria-valuenow')).toBe('130');
+    send(document.body, 'pointerup', motion(44));
+    expect(Array.from(table.querySelectorAll('col'), (col) => col.style.width)).toEqual(['144px', '100px']);
+    expect(divider.classList.contains('is-resizing')).toBe(false);
+    expect(table.tBodies[0].rows[0].textContent).toBe('BetaEditor');
+
+    send(divider, 'pointerdown', 200);
+    send(document.body, 'pointermove', motion(-150));
+    expect(divider.getAttribute('aria-valuenow')).toBe('48');
+    divider.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(divider.getAttribute('aria-valuenow')).toBe('144');
+
+    controller.destroy();
+    expect(table.querySelector('colgroup')).toBeNull();
+  });
+
+  it('discards the first resize when the pointer is cancelled', () => {
+    document.body.innerHTML = '<table data-uif-resizable="true" style="width: 90%"><thead><tr><th>Name</th></tr></thead></table>';
+    const table = document.querySelector('table')!;
+    const controller = initTable(table);
+    const divider = table.querySelector('[role="separator"]')!;
+    for (const [type, clientX] of [['pointerdown', 10], ['pointermove', 80]] as const) {
+      divider.dispatchEvent(new PointerEvent(type, { pointerId: 1, clientX, bubbles: true }));
+    }
+    expect(table.querySelector('colgroup')).not.toBeNull();
+    divider.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1, bubbles: true }));
+    expect(table.querySelector('colgroup')).toBeNull();
+    expect(table.style.width).toBe('90%');
+    controller.destroy();
+  });
+
+  it('offers a single-pointer resize alternative and removes it on teardown', () => {
+    document.body.innerHTML = '<div class="uif-table-wrap"><table data-uif-resizable="true"><thead><tr><th>Name</th><th>Role</th></tr></thead></table></div>';
+    const table = document.querySelector('table')!;
+    table.querySelectorAll('th').forEach((cell) => {
+      vi.spyOn(cell, 'getBoundingClientRect').mockReturnValue({ width: 100 } as DOMRect);
+    });
+    const controller = initTable(table);
+    const controls = document.querySelector('details')!;
+    expect(controls.nextElementSibling).toBe(table.parentElement);
+    controls.open = true;
+    controls.querySelector('select')!.selectedIndex = 1;
+    const [narrower, wider] = controls.querySelectorAll('button');
+    wider.click();
+    expect(Array.from(table.querySelectorAll('col'), (col) => col.style.width)).toEqual(['100px', '132px']);
+    expect(controls.querySelector('output')?.value).toBe('132 pixels');
+    narrower.click();
+    expect(table.querySelectorAll('col')[1].style.width).toBe('100px');
+    controls.querySelector('input')!.value = '123';
+    controls.querySelectorAll('button')[2].click();
+    expect(table.querySelectorAll('col')[1].style.width).toBe('123px');
+    controller.destroy();
+    expect(controls.isConnected).toBe(false);
+  });
+
   it('resizes with the keyboard without sorting, and resets and removes generated widths', () => {
     document.body.innerHTML = `
       <button data-uif-table-reset="#resizable">Reset</button>

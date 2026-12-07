@@ -3,12 +3,12 @@ import { definePack } from './define.js';
 const pack = definePack("governed-ai", "Governed AI and approvals", "Usage", "admin-security", ["agent","AI","MCP","evidence"], {
   "agent-run-trace": "M3 3h6v6H3zm12 12h6v6h-6zM6 9v9h9m2-14 1 2 2 1-2 1-1 2-1-2-2-1 2-1z",
   "agent-session-scope": "M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4m-8-9a4 4 0 1 0 8 0 4 4 0 0 0-8 0Zm1 6h6",
-  "agent-tool-consent": "M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6zM8 11l3 3 5-5m-2 8 2-2",
+  "agent-tool-consent": "M5 11V6l7-3 7 3v5c0 4-2.6 7.2-7 9.5C7.6 18.2 5 15 5 11ZM8.5 11.5l2.5 2.5 4.5-5",
   "agent-tool-arguments": "M8 4H6v3l-2 2 2 2v7h2m8-14h2v3l2 2-2 2v7h-2m-6-10h4m-4 4h4m-4 4h2",
-  "agent-run-cancel": "M3 5h18v14H3zm4 4 3 3-3 3m7-6 4 6m0-6-4 6",
-  "agent-run-retry": "M3 5h18v14H3zm4 4 2.5 3L7 15m5-2a3 3 0 1 1 1 2m-1-5v3h3",
-  "agent-run-timeout": "M3 4h15v7M3 4v16h8m-4-11 3 3-3 3m7 1a4 4 0 1 0 8 0 4 4 0 0 0-8 0Zm4-2v2l1 1",
-  "handoff-to-human": "M4 4h7v6H4zm1.5 3h.1m3 0h.1M7 10v4h6m-2-2 2 2-2 2m4-7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0Zm-2 11v-1a4.5 4.5 0 0 1 9 0v1",
+  "agent-run-cancel": "M3 9l3 3-3 3m10-8 8 10m0-10-8 10",
+  "agent-run-retry": "M3 7l5 5-5 5m8-7a5 5 0 1 1 0 5m0-9v4h4",
+  "agent-run-timeout": "M3 7l5 5-5 5m7.5-5a5.5 5.5 0 1 0 11 0 5.5 5.5 0 0 0-11 0ZM16 9v3l2 1.5",
+  "handoff-to-human": "M3 9h7m-3-3 3 3-3 3m7.5-4.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM12 20v-1a5.5 5.5 0 0 1 10-3.2",
   "prompt-diff": "M3 4h7v11H6l-3 3zm11 0h7v11h-3l-4 3zm-9 5h3m8 0h3m-1.5-1.5v3",
   "prompt-variable": "M3 4h18v13h-9l-5 4v-4H3zm5 4 6 6m0-6-6 6m8-5h2m-2 4h2",
   "output-schema": "M4 4h8v5H4zm4 5v4m-4 4h6v4H4zm10 0h6v4h-6zm-7-4h10v4M15 5h5m-5 3h3",
@@ -27,14 +27,14 @@ const pack = definePack("governed-ai", "Governed AI and approvals", "Usage", "ad
   "knowledge-index": "M3 5h18v14H3zm5 0v14m4-10h6m-6 3h6m-6 3h3",
   "model-comparison": "M3 5h8v14H3zm10 0h8v14h-8zm-8 10 2-4 2 2m6 2 2-2 2-4",
   "response-stream-stop": "M4 5h16v14H4zm3 5h4m-4 4h3m4-5h4v6h-4z",
-  "tool-result-verify": "M4 5h16v14H4zm4 4 2 3-2 3m5-2 2 2 4-5",
+  "tool-result-verify": "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm3 3.5 2.5 2.5L7 14.5m6-2 2 2 3.5-4.5",
+  "evidence-review": "M11 20H5V4h9l4 4v2m-4-6v4h4M8 9h2m-2 4h1m3 2a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0Zm6 2.5 3 3",
 }, {
   'model-quota': 'chip/meter',
   'model-routing-override': 'chip/branch',
   'model-retirement': 'chip/down',
   'provider-outage': 'cloud/cross',
   'eval-dataset': 'db/flask',
-  'evidence-review': 'page/search',
 });
 
 export const { icons } = pack;

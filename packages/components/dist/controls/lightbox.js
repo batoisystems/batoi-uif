@@ -1,7 +1,1 @@
-import {
-  initLightbox
-} from "../chunk-NK7K4TM5.js";
-import "../chunk-TH7UJRFA.js";
-export {
-  initLightbox
-};
+import{a}from"../chunk-EGT3KUQZ.js";import"../chunk-35FF74JZ.js";export{a as initLightbox};

@@ -1,5 +1,21 @@
 # Batoi UIF Package Profiles
 
+## Start with a v4 web profile
+
+Choose one version-matched CSS/JavaScript pair from `dist/v4/`, rather than combining a profile with the compatibility bundle:
+
+| Need | Example | Entry |
+| --- | --- | --- |
+| Small standalone page with core controls | [Essential](../examples/v4-essential/) | `dist/v4/essential.js` + `essential.css` |
+| Responsive web app shell | [Web](../examples/v4-web/) | `dist/v4/web.js` + `web.css` |
+| Server-rendered app with forms, tables and partial updates | [RAD](../examples/v4-rad/) | `dist/v4/rad.js` + `rad.css` |
+| Touch-first, offline-aware interface | [Mobile](../examples/v4-mobile/) | `dist/v4/mobile.js` + `mobile.css` |
+| Desktop workspace presentation | [Desktop](../examples/v4-desktop/) | `dist/v4/desktop.js` + `desktop.css` |
+
+Use the example's external entry module as the no-bundler starting point, or use the corresponding package import in a bundled app. Serve the whole sample over HTTP to retain its relative asset layout. For accessibility, leave meaningful HTML in the first response; a backend example still needs its documented server endpoints. The examples do not expose credentials or execute privileged operations.
+
+## v3 compatibility profiles
+
 Version 3 keeps small dependency-free framework packages while presenting six curated import profiles. Profiles are namespace re-exports: they do not initialize a second runtime, duplicate component registration, or change package security boundaries.
 
 | Profile | Entry point | Intended use |

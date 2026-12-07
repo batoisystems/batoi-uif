@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Batoi UIF Icon Gallery</title>
+    <link rel="icon" type="image/png" href="https://www.batoi.com/assets/img/favicon-16x16.png">
     <link rel="stylesheet" href="../../packages/css/index.css">
     <link rel="stylesheet" href="../shared/example.css">
+    <link rel="stylesheet" href="../shared/example-nav.css" data-example-nav-styles>
     <style>
       .icon-toolbar {
         display: grid;
@@ -17,6 +19,8 @@
 
       .icon-search,
       .icon-filter {
+        min-inline-size: 0;
+        max-inline-size: 100%;
         min-height: 2.75rem;
         padding: 0.5rem 0.85rem;
         border: 1px solid var(--uif-border);
@@ -209,12 +213,18 @@
       @media (max-width: 40rem) {
         .icon-toolbar,
         .icon-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (min-width: 64rem) {
+        .icon-gallery-page .example-hero {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
         }
       }
     </style>
   </head>
-  <body class="example-page">
+  <body class="example-page icon-gallery-page">
     <main class="example-shell">
       <div class="example-frame">
         <header class="example-topbar">
@@ -222,18 +232,20 @@
             <img class="example-uif-logo" src="../../docs/assets/logo/uif-color.svg" alt="Batoi UIF" width="32" height="32">
             <span><strong>Batoi UIF</strong><span>Examples</span></span>
           </a>
-          <div class="example-actions">
-            <a class="example-pill" href="../"><span data-uif-icon="home"></span>All examples</a>
-            <a class="example-pill" href="../professional-showcase/"><span data-uif-icon="dashboard"></span>Showcase</a>
-            <a class="example-pill" href="../component-gallery/"><span data-uif-icon="grid"></span>Components</a>
-            <a class="example-pill" href="../chart-gallery/"><span data-uif-icon="chart"></span>Charts</a>
-            <a class="example-pill" href="./"><span data-uif-icon="spark"></span>Icons</a>
-            <a class="example-pill" href="../rich-editor/"><span data-uif-icon="edit"></span>Rich editor</a>
-            <a class="example-pill" href="../markdown-editor/"><span data-uif-icon="document"></span>Markdown</a>
-            <a class="example-pill" href="../animation-gallery/"><span data-uif-icon="spark"></span>Animations</a>
-            <a class="example-pill" href="../event-actions/"><span data-uif-icon="code"></span>Event actions</a>
-            <a class="example-pill is-primary" href="../../dist/uif.esm.js"><span data-uif-icon="download"></span>Distribution</a>
-          </div>
+          <nav class="example-actions" data-example-nav-static aria-label="Example navigation">
+            <a class="example-pill" href="../"><span data-uif-icon="home" aria-hidden="true"></span>All examples</a>
+            <a class="example-pill" href="../professional-showcase/"><span data-uif-icon="dashboard" aria-hidden="true"></span>Showcase</a>
+            <a class="example-pill" href="../component-gallery/"><span data-uif-icon="grid" aria-hidden="true"></span>Components</a>
+            <a class="example-pill" href="../rich-editor/"><span data-uif-icon="edit" aria-hidden="true"></span>Rich editor</a>
+            <a class="example-pill" href="../markdown-editor/"><span data-uif-icon="document" aria-hidden="true"></span>Markdown</a>
+            <form class="example-search" role="search">
+              <label class="uif-sr-only" for="example-search-input">Search examples and components</label>
+              <input id="example-search-input" type="text" role="combobox" aria-autocomplete="list" placeholder="Search examples and components" autocomplete="off" aria-controls="example-search-results" aria-expanded="false">
+              <div id="example-search-results" class="example-search-results" role="listbox" aria-label="Matching examples and components" hidden></div>
+              <div class="example-search-empty" role="status"></div>
+            </form>
+            <button class="example-pill" type="button" data-example-theme-toggle aria-label="Use dark theme" aria-pressed="false"><span data-uif-icon="spark" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          </nav>
         </header>
 
         <section class="example-hero">

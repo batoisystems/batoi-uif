@@ -1,7 +1,7 @@
 import { definePack } from './define.js';
 
 const pack = definePack("commerce-procurement", "Commerce and procurement", "Usage", "commerce", ["retail","inventory","procurement"], {
-  "stock-reservation": "M4 7l8-4 8 4-8 4zm0 0v10l8 4 8-4V7m-8 4v10m2-8h4v4h-4z",
+  "stock-reservation": "M10 19H4V8l7-4 7 4v3M4 8l7 4 7-4m-7 4v3m3-1h6v7l-3-2-3 2Z",
   "stock-adjustment": "M3 6h18v13H3zm0 4h18m-13 4h6m-3-3v6m7-3h2",
   "stock-damaged": "M4 7l8-4 8 4-8 4zm0 0v10l8 4 8-4V7m-8 4v3l-2 2 2 2v3",
   "putaway": "M3 5h18v15H3zm0 6h18m-9-2v7m-3-3 3 3 3-3",

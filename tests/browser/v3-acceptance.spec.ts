@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test('persists, completes, and undoes a Micro App task journey', async ({ page }) => {
-  await page.goto('/examples/micro-app-dashboard/');
+test('persists, completes, and undoes a local operations board task journey', async ({ page }) => {
+  await page.goto('/examples/local-operations-board/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 

@@ -1,0 +1,31 @@
+.rad-pilot {
+  max-inline-size: 40rem;
+  padding-top: calc(var(--uif-space-4) + env(safe-area-inset-top, 0px));
+  padding-right: calc(var(--uif-space-4) + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(var(--uif-space-4) + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(var(--uif-space-4) + env(safe-area-inset-left, 0px));
+}
+
+.rad-pilot-card {
+  padding: var(--uif-space-4);
+}
+
+.rad-pilot-card ul {
+  display: grid;
+  gap: var(--uif-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.rad-pilot-card .uif-btn {
+  min-block-size: 44px;
+  inline-size: 100%;
+}
+
+.rad-pilot-card input {
+  font-size: 1rem;
+}
+
+.rad-pilot-card .uif-error {
+  color: var(--uif-color-danger);
+}

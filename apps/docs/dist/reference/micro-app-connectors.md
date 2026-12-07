@@ -1,6 +1,6 @@
-# Micro App Connector Workflows
+# Legacy UIF Micro App connector migration
 
-Batoi UIF Micro Apps can declare local and remote connectors in their manifest, then load them with the dependency-free connector helpers from `@batoi/uif-net`.
+The Micro App feature has been retired from UIF's examples and developer guidance. Existing UIF 4.x consumers can continue using the manifest helpers while migrating. Use `createArtifactStore()` for browser-local state and `loadConnector()` or `bindConnector()` from `@batoi/uif-net` for data access. The old manifest pattern below documents the compatibility API.
 
 ## Manifest Pattern
 

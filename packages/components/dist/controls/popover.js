@@ -1,6 +1,1 @@
-import {
-  initPopover
-} from "../chunk-XUMRQ6D2.js";
-export {
-  initPopover
-};
+import{a}from"../chunk-5PKACCCT.js";export{a as initPopover};

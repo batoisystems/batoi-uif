@@ -222,10 +222,15 @@ describe('components', () => {
     trigger?.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
     expect(panel?.hidden).toBe(false);
     trigger?.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+    panel?.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+    expect(panel?.hidden).toBe(false);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     expect(panel?.hidden).toBe(true);
 
     if (trigger) destroyComponent(trigger);
     expect(document.querySelector('[role="tooltip"]')).toBeNull();
+    expect(trigger?.getAttribute('aria-describedby')).toBeNull();
+    expect(trigger?.hasAttribute('title')).toBe(true);
   });
 
   it('opens and closes drawers through delegated actions', () => {

@@ -1,6 +1,1 @@
-import {
-  initPassive
-} from "../chunk-TBWVFSM3.js";
-export {
-  initPassive
-};
+import{a}from"../chunk-B46VM6VJ.js";export{a as initPassive};

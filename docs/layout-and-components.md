@@ -336,6 +336,13 @@ Existing import, rendering, and declarative names continue to work. Preview pack
 They are ready to try in examples; names and artwork may change before promotion.
 Choose the individual pack, not the gallery aggregate.
 
+Cards marked **Refined artwork** show an alternate drawing for an existing built-in
+name, not an extra catalog entry. Use **Copy SVG** for standalone markup, or use
+the card’s HTML and JavaScript together to mount only the selected drawing with
+`createIconRenderer()`. Mount the optional renderer before the regular icon
+mount if they share the same targets. The default `icon()` and registry exports
+continue to render the original artwork.
+
 For native HTML alongside the browser distribution, copy the selected pack
 module, `define.js`, and `motifs.js` into a local `packs/` directory, and register only the
 intended icon before starting UIF:

@@ -1,7 +1,1 @@
-import {
-  initShell
-} from "../chunk-YQLVBB7Y.js";
-import "../chunk-TH7UJRFA.js";
-export {
-  initShell
-};
+import{a}from"../chunk-M5KDHLVK.js";import"../chunk-35FF74JZ.js";export{a as initShell};

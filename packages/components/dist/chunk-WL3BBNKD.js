@@ -1,0 +1,1 @@
+import{collapse as n,expand as a}from"@batoi/uif-effects";function p(t){return t.dataset.uifState||(t.dataset.uifState=t.hidden?"collapsed":"expanded"),{destroy:()=>{},toggle:()=>{let e=t.dataset.uifState!=="expanded";t.dataset.uifState=e?"expanded":"collapsed",e?a(t):n(t)}}}export{p as a};

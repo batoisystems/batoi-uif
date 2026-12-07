@@ -1,0 +1,156 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		BA7010010000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7010020000000000000001; };
+		BA7010010000000000000002 /* UIFEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7010020000000000000002; };
+		BA7010010000000000000003 /* UIFRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7010020000000000000003; };
+		BA7010010000000000000004 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BA7010020000000000000004; };
+		BA7010010000000000000005 /* RadEngineUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7010020000000000000007; };
+		BA7010020000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		BA7010020000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIFEngine.swift; sourceTree = "<group>"; };
+		BA7010020000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIFRenderer.swift; sourceTree = "<group>"; };
+		BA7010020000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BA7010020000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BA7010020000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = RadEngine.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA7010020000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadEngineUITests.swift; sourceTree = "<group>"; };
+		BA7010020000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = RadEngineUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA7010030000000000000001 = {
+			isa = PBXGroup;
+			children = (BA7010030000000000000002, BA7010030000000000000004, BA7010030000000000000003);
+			sourceTree = "<group>";
+		};
+		BA7010030000000000000002 = {
+			isa = PBXGroup;
+			children = (BA7010020000000000000001, BA7010020000000000000002, BA7010020000000000000003, BA7010020000000000000004, BA7010020000000000000005);
+			path = RadEngine;
+			sourceTree = "<group>";
+		};
+		BA7010030000000000000003 = {isa = PBXGroup; children = (BA7010020000000000000006, BA7010020000000000000008); name = Products; sourceTree = "<group>"; };
+		BA7010030000000000000004 = {isa = PBXGroup; children = (BA7010020000000000000007); path = RadEngineUITests; sourceTree = "<group>"; };
+		BA7010040000000000000001 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (BA7010010000000000000001, BA7010010000000000000002, BA7010010000000000000003);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA7010040000000000000002 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (BA7010010000000000000004);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA7010040000000000000003 = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../bundle.mjs",
+				"$(SRCROOT)/../native-app.ts",
+				"$(SRCROOT)/../../rad-starter/src/job-app.ts",
+				"$(SRCROOT)/../../rad-starter/src/job-fixtures.ts",
+				"$(SRCROOT)/../../../packages/profiles/src/portable-screen.ts",
+				"$(SRCROOT)/../../../package-lock.json",
+			);
+			name = "Bundle shared RAD application";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/application.js");
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nexport PATH=/opt/homebrew/bin:/usr/local/bin:$PATH\n\"${NODE_BINARY:-node}\" \"$SRCROOT/../bundle.mjs\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+		BA7010040000000000000004 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (BA7010010000000000000005);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA7010050000000000000001 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA7010060000000000000002;
+			buildPhases = (BA7010040000000000000001, BA7010040000000000000002, BA7010040000000000000003);
+			buildRules = ();
+			dependencies = ();
+			name = RadEngine;
+			productName = RadEngine;
+			productReference = BA7010020000000000000006;
+			productType = "com.apple.product-type.application";
+		};
+		BA7010050000000000000002 = {
+			isa = PBXProject;
+			buildConfigurationList = BA7010060000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = BA7010030000000000000001;
+			productRefGroup = BA7010030000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (BA7010050000000000000001, BA7010050000000000000003);
+		};
+		BA7010050000000000000003 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA7010060000000000000003;
+			buildPhases = (BA7010040000000000000004);
+			buildRules = ();
+			dependencies = (BA7010080000000000000001);
+			name = RadEngineUITests;
+			productName = RadEngineUITests;
+			productReference = BA7010020000000000000008;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		BA7010060000000000000001 = {isa = XCConfigurationList; buildConfigurations = (BA7010070000000000000001, BA7010070000000000000002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BA7010060000000000000002 = {isa = XCConfigurationList; buildConfigurations = (BA7010070000000000000003, BA7010070000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BA7010060000000000000003 = {isa = XCConfigurationList; buildConfigurations = (BA7010070000000000000005, BA7010070000000000000006); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BA7010070000000000000001 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.1; SWIFT_VERSION = 5.0; }; name = Debug; };
+		BA7010070000000000000002 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.1; SWIFT_VERSION = 5.0; }; name = Release; };
+		BA7010070000000000000003 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = RadEngine/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batoi.uif.radengine;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BA7010070000000000000004 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = RadEngine/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batoi.uif.radengine;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		BA7010070000000000000005 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batoi.uif.radengine.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RadEngine;
+			};
+			name = Debug;
+		};
+		BA7010070000000000000006 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batoi.uif.radengine.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RadEngine;
+			};
+			name = Release;
+		};
+		BA7010080000000000000001 = {isa = PBXTargetDependency; target = BA7010050000000000000001; targetProxy = BA7010080000000000000002; };
+		BA7010080000000000000002 = {isa = PBXContainerItemProxy; containerPortal = BA7010050000000000000002; proxyType = 1; remoteGlobalIDString = BA7010050000000000000001; remoteInfo = RadEngine; };
+	};
+	rootObject = BA7010050000000000000002;
+}

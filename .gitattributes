@@ -1,0 +1,2 @@
+# Normalize bundled Windows launchers in Git while retaining CRLF on checkout.
+*.bat text eol=crlf

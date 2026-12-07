@@ -1,0 +1,102 @@
+.example-search {
+  position: relative;
+  min-inline-size: min(19rem, 100%);
+}
+
+.example-search input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: .4rem .75rem;
+  border: 1px solid var(--uif-border, #dfe3e8);
+  border-radius: .5rem;
+  background: var(--uif-surface-elevated, #fff);
+  color: var(--uif-text, #344054);
+  font: inherit;
+}
+
+.example-search input:focus-visible {
+  outline: 2px solid var(--uif-link, #075b99);
+  outline-offset: 2px;
+}
+
+.example-search-results,
+.example-search-empty:not(:empty) {
+  position: absolute;
+  inset-block-start: calc(100% + .4rem);
+  inset-inline-end: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  inline-size: min(26rem, 100%);
+  max-block-size: 22rem;
+  overflow: auto;
+  padding: .35rem;
+  border: 1px solid var(--uif-border, #dfe3e8);
+  border-radius: .6rem;
+  background: var(--uif-surface-elevated, #fff);
+  box-shadow: 0 16px 38px rgba(16, 24, 40, .16);
+}
+
+.example-search-results a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem .65rem;
+  border-radius: .4rem;
+  color: var(--uif-text, #344054);
+  text-decoration: none;
+}
+
+.example-search-results a:is(:hover, :focus, [aria-selected='true']) {
+  background: var(--uif-surface-muted, #eef6fd);
+}
+
+.example-search-results a span,
+.example-search-empty {
+  color: var(--uif-text-muted, #667085);
+  font-size: .75rem;
+}
+
+.example-search-empty:not(:empty) {
+  padding: .65rem;
+}
+
+.example-topbar [data-example-nav-static] {
+  min-inline-size: 0;
+  justify-content: flex-end;
+}
+
+[data-example-nav-static] [data-uif-icon] {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+}
+
+.example-topbar:has([data-example-nav-static]) .example-brand {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 64rem) {
+  .example-search {
+    order: 20;
+    inline-size: 100%;
+  }
+
+  [data-example-nav-static] .example-search {
+    order: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .example-topbar:has([data-example-nav-static]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example-topbar [data-example-nav-static] {
+    justify-content: flex-start;
+  }
+}

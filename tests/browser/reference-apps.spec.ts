@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const referenceApps = [
   'rad-crud',
-  'micro-app-dashboard',
+  'local-operations-board',
   'rad-dashboard',
   'mobile-shell',
   'desktop-shell',

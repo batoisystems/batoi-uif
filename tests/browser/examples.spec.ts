@@ -60,11 +60,18 @@ test('example pages use the UIF logo and shared navigation', async ({ page }) =>
 
 test('shared example navigation searches examples and components', async ({ page }) => {
   await page.goto('/examples/admin-workspace/');
-  const search = page.getByRole('searchbox', { name: 'Search examples and components' });
+  const search = page.getByRole('combobox', { name: 'Search examples and components' });
   await search.fill('Breadcrumbs');
   const result = page.getByRole('option', { name: /Breadcrumbs and Button Groups/ });
   await expect(result).toBeVisible();
-  await result.click();
+  await search.press('ArrowDown');
+  await expect(search).toHaveAttribute('aria-activedescendant', 'example-search-option-0');
+  await expect(result).toHaveAttribute('aria-selected', 'true');
+  await search.press('Escape');
+  await expect(result).toBeHidden();
+  await expect(search).toBeFocused();
+  await search.press('ArrowDown');
+  await search.press('Enter');
   await expect(page).toHaveURL(
     /\/examples\/component-gallery\/#component-breadcrumbs-and-button-groups$/,
   );
@@ -160,4 +167,68 @@ test('icon gallery provides CSS usage and first-party brand icons', async ({ pag
   await expect(page.locator('[data-icon-name="row-stripes"]')).toBeVisible();
   await page.reload();
   await expect(page.locator('[data-icon-name="row-stripes"]')).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('icon gallery deep link fetches only the requested pack and renders its copy options', async ({ page }) => {
+  const packs = new Set<string>();
+  page.on('request', (request) => {
+    const match = new URL(request.url()).pathname.match(/\/packs\/([^/]+)\.js$/);
+    if (match && !['define', 'motifs'].includes(match[1])) packs.add(match[1]);
+  });
+  await page.goto('/examples/icon-gallery/?icon-pack=table-analysis&icon-q=zebra+stripes');
+  const icon = page.locator('[data-icon-name="row-stripes"]');
+  await expect(icon.locator('.icon-preview svg')).toBeVisible();
+  await icon.locator('summary').click();
+  await expect(icon.getByRole('button', { name: 'Copy SVG for row-stripes' })).toBeVisible();
+  expect([...packs]).toEqual(['table-analysis']);
+});
+
+test('table width picker applies an exact width without dragging or sorting', async ({ page }) => {
+  await page.goto('/examples/table-scenarios/');
+  const table = page.locator('#local-accounts');
+  const controls = page.locator('.uif-table-widths').first();
+  await controls.locator('summary').click();
+  await controls.getByRole('combobox', { name: 'Column to resize' }).selectOption({ label: 'ARR' });
+  await controls.getByRole('spinbutton', { name: 'Width in pixels' }).fill('160');
+  await controls.getByRole('button', { name: 'Apply width', exact: true }).click();
+  await expect(controls.locator('output')).toHaveText('160 pixels');
+  const header = table.getByRole('columnheader', { name: /ARR/ });
+  await expect.poll(() => header.evaluate((cell) => Math.abs(cell.getBoundingClientRect().width - 160))).toBeLessThanOrEqual(2);
+  await expect(header).toHaveAttribute('aria-sort', 'none');
+  await expect(page.getByRole('region', { name: 'RAD register markup example' }))
+    .toHaveAttribute('tabindex', '0');
+});
+
+test('chart workbench shows the data table and includes it in the copyable example', async ({ page }) => {
+  await page.goto('/examples/chart-gallery/');
+  await expect(page.locator('#chart-preview table')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'HTML', exact: true }))
+    .toHaveValue(/data-uif-chart-table="true"/);
+});
+
+test('static examples demonstrate polling, customer entry and both review outcomes', async ({ page }) => {
+  await page.goto('/examples/realtime-ops/');
+  await page.getByRole('button', { name: 'Start polling' }).click();
+  await expect(page.locator('#activity-feed')).toHaveText('Inventory check completed');
+  await page.getByRole('button', { name: 'Stop polling' }).click();
+  await expect(page.locator('#activity-status')).toContainText('Polling stopped');
+
+  await page.goto('/examples/rad-crud/');
+  const opener = page.getByRole('button', { name: 'Add customer' });
+  await opener.click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Demo customer');
+  await page.getByRole('button', { name: 'Add sample row' }).click();
+  await expect(page.locator('#customers')).toContainText('Demo customer');
+  await expect(opener).toBeFocused();
+
+  await page.goto('/examples/ai-tool-approval/');
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.method()));
+  for (const choice of ['approval', 'denial']) {
+    await page.getByRole('button', { name: `Simulate ${choice}` }).click();
+    await expect(page.locator('#simulate-decision-result')).toContainText(choice === 'approval' ? 'Simulation approved' : 'Simulation denied');
+  }
+  expect(requests.filter((method) => method !== 'GET')).toEqual([]);
 });

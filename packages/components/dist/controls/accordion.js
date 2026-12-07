@@ -1,6 +1,1 @@
-import {
-  initAccordion
-} from "../chunk-T55GNJP3.js";
-export {
-  initAccordion
-};
+import{a}from"../chunk-23VJPNH2.js";export{a as initAccordion};

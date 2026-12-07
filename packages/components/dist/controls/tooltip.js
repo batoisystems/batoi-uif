@@ -1,6 +1,1 @@
-import {
-  initTooltip
-} from "../chunk-NG2ZQ6DO.js";
-export {
-  initTooltip
-};
+import{a}from"../chunk-7HUIJKDW.js";export{a as initTooltip};

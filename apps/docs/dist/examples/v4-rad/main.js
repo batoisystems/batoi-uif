@@ -1,3 +1,10 @@
 import { startRAD } from '../../dist/v4/rad.js';
+import { mountInspectionJobs } from './portable-jobs.js';
+
 const application = startRAD(document.querySelector('#application'));
-window.addEventListener('pagehide', () => application.destroy(), { once: true });
+const jobs = mountInspectionJobs(document.querySelector('#inspection-jobs'));
+window.addEventListener('pagehide', (event) => {
+  if (event.persisted) return;
+  jobs.destroy();
+  application.destroy();
+});

@@ -552,7 +552,9 @@ function svgWrap(
     options.description ||
     data.map((d) => `${d.label ?? 'item'} ${fmt(valueOf(d, options) ?? 0, options)}`).join(', ');
   const table = options.table ? chartDataTable(data, options, id) : '';
-  return `<svg class="uif-chart-svg uif-chart-${type}" viewBox="0 0 ${width} ${height}" role="img" aria-roledescription="chart" aria-labelledby="${id}-title ${id}-desc"><title id="${id}-title">${esc(title)}</title><desc id="${id}-desc">${esc(desc)}</desc>${content}</svg>${table}`;
+  // An image makes its descendants presentational; keep interactive marks exposed.
+  const role = options.focusable || options.drilldown ? 'group' : 'img';
+  return `<svg class="uif-chart-svg uif-chart-${type}" viewBox="0 0 ${width} ${height}" role="${role}" aria-roledescription="chart" aria-labelledby="${id}-title" aria-describedby="${id}-desc"><title id="${id}-title">${esc(title)}</title><desc id="${id}-desc">${esc(desc)}</desc>${content}</svg>${table}`;
 }
 
 function chartDataTable(data: ChartDatum[], options: ChartOptions, id: string): string {

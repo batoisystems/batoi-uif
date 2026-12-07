@@ -1,0 +1,12 @@
+{
+  "name": "@batoi/uif-rad-native",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bundle.mjs dist/application.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "android": "cd android && ./gradlew :app:assembleDebug",
+    "ios": "xcodebuild -project ios/RadEngine.xcodeproj -scheme RadEngine -destination 'generic/platform=iOS Simulator' -derivedDataPath dist/ios CODE_SIGNING_ALLOWED=NO build"
+  }
+}

@@ -8,7 +8,7 @@ const pack = definePack("clinical-operations", "Clinics and care operations", "I
   "discharge-summary": "M4 4h13v16H4zm3 4h5m-5 4h4m4 4h6m-3-2 3 2-3 2",
   "vitals-trend": "M3 5h18v14H3zm2 8h4l2-5 3 8 2-4h3",
   "medication-reconcile": "M5 8l4-4a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4-4Zm2-2 4 4m2 6 2 2 5-6m-15 7h5",
-  "specimen-label": "M8 4h8m-7 0v12a3 3 0 1 0 6 0V4m-6 7h6m-5 2v3m2-3v3m2-3v3",
+  "specimen-label": "M4 4h9l7 7-8 9-8-8Zm4 4h.1m2 4 3 3m-1-5 3 3m-1-5 3 3",
   "telehealth-lobby": "M3 5h18v13H3zm5 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm-1 5c2-2 4-2 6 0m3-4h3m-3 3h3m-9 7h6",
 }, {
   'patient-match': 'user/compare',

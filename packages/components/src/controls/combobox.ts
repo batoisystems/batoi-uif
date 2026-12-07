@@ -12,6 +12,7 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
   if (!input || !list || list === el) return { destroy() {} };
   const id = `uif-combobox-${++sequence}`;
   let active = -1;
+  let composing = false;
   const available = () =>
     options.filter(
       (option) =>
@@ -19,9 +20,9 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
         !option.hasAttribute('disabled') &&
         option.getAttribute('aria-disabled') !== 'true',
     );
-  const highlight = (index: number) => {
+  const highlight = (index: number, choose = true) => {
     const visible = available();
-    active = visible.length ? ((index % visible.length) + visible.length) % visible.length : -1;
+    active = choose && visible.length ? ((index % visible.length) + visible.length) % visible.length : -1;
     options.forEach((option) =>
       option.setAttribute('aria-selected', String(option === visible[active])),
     );
@@ -35,8 +36,7 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
   const close = () => {
     list.hidden = true;
     input.setAttribute('aria-expanded', 'false');
-    input.removeAttribute('aria-activedescendant');
-    active = -1;
+    highlight(-1, false);
   };
   const filter = () => {
     const query = input?.value.toLowerCase() || '';
@@ -44,8 +44,7 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
       option.hidden = query !== '' && !option.textContent?.toLowerCase().includes(query);
     });
     expand();
-    active = -1;
-    input.removeAttribute('aria-activedescendant');
+    highlight(-1, false);
   };
   const select = (option: HTMLElement) => {
     if (
@@ -73,6 +72,7 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
     if (option && options.includes(option)) event.preventDefault();
   };
   const onKey = (event: KeyboardEvent) => {
+    if (composing || event.isComposing) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       expand();
@@ -89,8 +89,9 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
     } else if (event.key === 'Enter' && !list.hidden && available()[active]) {
       event.preventDefault();
       select(available()[active]);
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && !list.hidden) {
       event.preventDefault();
+      event.stopPropagation();
       close();
     } else if (event.key === 'Tab') close();
   };
@@ -108,14 +109,23 @@ export function initCombobox(el: HTMLElement): ComponentInstance {
   input.setAttribute('aria-controls', list.id);
   input.setAttribute('aria-expanded', String(!list.hidden));
   input?.setAttribute('aria-autocomplete', 'list');
-  input?.addEventListener('input', filter);
+  const onInput = (event: Event) => {
+    if (!composing && !(event instanceof InputEvent && event.isComposing)) filter();
+  };
+  const onCompositionStart = () => { composing = true; };
+  const onCompositionEnd = () => { composing = false; filter(); };
+  input.addEventListener('input', onInput);
+  input.addEventListener('compositionstart', onCompositionStart);
+  input.addEventListener('compositionend', onCompositionEnd);
   input.addEventListener('keydown', onKey);
   el.addEventListener('focusout', onBlur);
   el.addEventListener('click', onClick);
   el.addEventListener('pointerdown', onPointer);
   return {
     destroy: () => {
-      input?.removeEventListener('input', filter);
+      input.removeEventListener('input', onInput);
+      input.removeEventListener('compositionstart', onCompositionStart);
+      input.removeEventListener('compositionend', onCompositionEnd);
       input.removeEventListener('keydown', onKey);
       el.removeEventListener('focusout', onBlur);
       el.removeEventListener('click', onClick);

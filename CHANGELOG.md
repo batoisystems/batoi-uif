@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.2.0
+
+- Add an experimental portable RAD job list and edit form to the selected RAD example, with shared required-field validation and a UIF web renderer.
+- Retire UIF's Micro App feature from current examples and guidance so Batoi platform Micro Apps have a distinct identity. Deprecate the old UIF APIs for removal in a future major release. The Local Operations Board demonstrates generic storage and undo/redo.
+- Add experimental RAD starter and native integration examples for Capacitor, SwiftUI, Android and React Native. These examples are not a native app release.
+- Improve icon artwork and lazy-load optional icon packs while retaining 2,000 distinct gallery entries and existing runtime icon keys. Unapproved Batoi logos remain pending.
+- Improve keyboard search, chart accessibility, form feedback, table resizing, and layout stability across the examples. Add desktop and mobile browser checks for layout shift and accessible example interactions.
+- Expand the RAD CRUD, realtime, content, and mobile offline examples. Pin the Capacitor tooling's archive dependency without raising the Node 20 minimum for UIF.
+
 ## 4.1.0
 
 - Add 2,000 distinct drawings to the icon gallery: 967 built-in drawings and 1,033 optional previews in 32 packs. Rank exact names and aliases, add filters and shareable pagination, and defer copy controls until requested. Existing icon registrations and default bundle loading are unchanged; unapproved Batoi product marks remain pending.

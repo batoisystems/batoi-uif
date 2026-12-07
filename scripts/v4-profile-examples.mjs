@@ -12,8 +12,23 @@ export const profileExamples = {
   },
   rad: {
     start: 'startRAD', title: 'Selected RAD CRUD',
+    bootstrap: `import { startRAD } from '../../dist/v4/rad.js';
+import { mountInspectionJobs } from './portable-jobs.js';
+
+const application = startRAD(document.querySelector('#application'));
+const jobs = mountInspectionJobs(document.querySelector('#inspection-jobs'));
+window.addEventListener('pagehide', (event) => {
+  if (event.persisted) return;
+  jobs.destroy();
+  application.destroy();
+});
+`,
     markup: `<header><h1>Selected RAD CRUD</h1><p>Static, same-origin JSON fixtures demonstrate integration. No record is persisted, authenticated or changed on a server.</p></header>
       <main class="uif-stack">
+        <section class="uif-card uif-stack" aria-label="Portable RAD job pilot">
+          <p>Try the portable job list and edit form. Changes last for the current page session.</p>
+          <div id="inspection-jobs"><p>Job editing requires JavaScript.</p></div>
+        </section>
         <form class="uif-card uif-stack" data-uif="form" action="./save.json" method="get" data-uif-target="#save-result"><h2>Form validation</h2><label for="record-name">Record name</label><input id="record-name" class="uif-input" name="name" data-uif-rule="required" required><button class="uif-btn" type="submit">Save demo</button><button class="uif-btn uif-btn-secondary" type="reset">Reset</button></form>
         <section id="save-result" aria-live="polite">No submission yet.</section>
         <section><h2>Partial component replacement</h2><button class="uif-btn" data-uif="ajax" data-uif-src="./partial.json" data-uif-target="#record-tabs">Load partial</button><div id="record-tabs" data-uif="tabs" class="uif-tabs"><div data-uif-role="tablist" aria-label="Record sections"><button data-uif-role="tab">Summary</button><button data-uif-role="tab">History</button></div><section data-uif-role="tabpanel">Original summary</section><section data-uif-role="tabpanel">Original history</section></div></section>

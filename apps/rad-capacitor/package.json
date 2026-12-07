@@ -1,0 +1,26 @@
+{
+  "name": "@batoi/uif-rad-capacitor",
+  "private": true,
+  "version": "4.2.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "sync": "npm run build && cap sync",
+    "build:ios": "vite build --outDir .cache/web-ios && UIF_CAPACITOR_WEB_DIR=.cache/web-ios cap sync ios && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/App/build CODE_SIGNING_ALLOWED=NO build",
+    "build:android": "vite build --outDir .cache/web-android && UIF_CAPACITOR_WEB_DIR=.cache/web-android cap sync android && cd android && ./gradlew :app:assembleDebug",
+    "run:ios": "npm run build && cap run ios",
+    "run:android": "npm run build && cap run android",
+    "open:ios": "cap open ios",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/preferences": "8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

@@ -1,7 +1,1 @@
-import {
-  initCarousel
-} from "../chunk-UHYITJNP.js";
-import "../chunk-TH7UJRFA.js";
-export {
-  initCarousel
-};
+import{a}from"../chunk-KADDLMCV.js";import"../chunk-35FF74JZ.js";export{a as initCarousel};

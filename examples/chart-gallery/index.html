@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Batoi UIF Chart Gallery</title>
+    <link rel="icon" href="../../docs/assets/logo/uif-color.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../packages/css/index.css" />
     <link rel="stylesheet" href="../shared/example.css" />
+    <link rel="stylesheet" href="../shared/example-nav.css" data-example-nav-styles>
   </head>
   <body class="example-page chart-gallery-page">
     <main class="example-shell">
@@ -15,34 +17,20 @@
             <img class="example-uif-logo" src="../../docs/assets/logo/uif-color.svg" alt="Batoi UIF" width="32" height="32">
             <span><strong>Batoi UIF</strong><span>Examples</span></span>
           </a>
-          <div class="example-actions">
-            <a class="example-pill" href="../"><span data-uif-icon="home"></span>All examples</a>
-            <a class="example-pill" href="../professional-showcase/"
-              ><span data-uif-icon="dashboard"></span>Showcase</a
-            >
-            <a class="example-pill" href="../component-gallery/"
-              ><span data-uif-icon="grid"></span>Components</a
-            >
-            <a class="example-pill" href="./"><span data-uif-icon="chart"></span>Charts</a>
-            <a class="example-pill" href="../icon-gallery/"
-              ><span data-uif-icon="spark"></span>Icons</a
-            >
-            <a class="example-pill" href="../rich-editor/"
-              ><span data-uif-icon="edit"></span>Rich editor</a
-            >
-            <a class="example-pill" href="../markdown-editor/"
-              ><span data-uif-icon="document"></span>Markdown</a
-            >
-            <a class="example-pill" href="../animation-gallery/"
-              ><span data-uif-icon="spark"></span>Animations</a
-            >
-            <a class="example-pill" href="../event-actions/"
-              ><span data-uif-icon="code"></span>Event actions</a
-            >
-            <a class="example-pill is-primary" href="../../dist/uif.esm.js"
-              ><span data-uif-icon="download"></span>Distribution</a
-            >
-          </div>
+          <nav class="example-actions" data-example-nav-static aria-label="Example navigation">
+            <a class="example-pill" href="../"><span data-uif-icon="home" aria-hidden="true"></span>All examples</a>
+            <a class="example-pill" href="../professional-showcase/"><span data-uif-icon="dashboard" aria-hidden="true"></span>Showcase</a>
+            <a class="example-pill" href="../component-gallery/"><span data-uif-icon="grid" aria-hidden="true"></span>Components</a>
+            <a class="example-pill" href="../rich-editor/"><span data-uif-icon="edit" aria-hidden="true"></span>Rich editor</a>
+            <a class="example-pill" href="../markdown-editor/"><span data-uif-icon="document" aria-hidden="true"></span>Markdown</a>
+            <form class="example-search" role="search">
+              <label class="uif-sr-only" for="example-search-input">Search examples and components</label>
+              <input id="example-search-input" type="text" role="combobox" aria-autocomplete="list" placeholder="Search examples and components" autocomplete="off" aria-controls="example-search-results" aria-expanded="false">
+              <div id="example-search-results" class="example-search-results" role="listbox" aria-label="Matching examples and components" hidden></div>
+              <div class="example-search-empty" role="status"></div>
+            </form>
+            <button class="example-pill" type="button" data-example-theme-toggle aria-label="Use dark theme" aria-pressed="false"><span data-uif-icon="spark" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+          </nav>
         </header>
 
         <section class="example-hero">
@@ -124,7 +112,7 @@
                 <label><input name="labels" type="checkbox" checked /> Labels</label>
                 <label><input name="focusable" type="checkbox" /> Focusable marks</label>
                 <label><input name="drilldown" type="checkbox" /> Drill-down</label>
-                <label><input name="table" type="checkbox" /> Data table fallback</label>
+                <label><input name="table" type="checkbox" checked /> Show chart data table</label>
               </div>
             </form>
             <div class="chart-preview-panel">
@@ -132,9 +120,17 @@
                 id="chart-preview"
                 data-uif="chart"
                 data-uif-chart="line"
+                data-uif-chart-table="true"
                 data-uif-options='{"grid":true,"axes":true,"labels":true}'
                 data-uif-data='[{"label":"Jan","value":120},{"label":"Feb","value":180},{"label":"Mar","value":150},{"label":"Apr","value":220}]'
               ></div>
+              <noscript>
+                <table class="uif-table">
+                  <caption>Sample monthly values. April is the highest at 220.</caption>
+                  <thead><tr><th scope="col">Month</th><th scope="col">Value</th></tr></thead>
+                  <tbody><tr><th scope="row">January</th><td>120</td></tr><tr><th scope="row">February</th><td>180</td></tr><tr><th scope="row">March</th><td>150</td></tr><tr><th scope="row">April</th><td>220</td></tr></tbody>
+                </table>
+              </noscript>
               <div class="chart-drilldown-panel" id="chart-drilldown-panel" aria-live="polite">
                 <strong>Drill-down preview</strong>
                 <span>Select a chart mark after enabling drill-down.</span>
@@ -142,7 +138,7 @@
             </div>
             <div class="chart-code-panel">
               <div class="chart-code-head">
-                <strong>HTML</strong>
+                <label for="chart-code"><strong>HTML</strong></label>
                 <button class="chart-copy" type="button" data-copy-code>
                   <span data-uif-icon="copy"></span>Copy
                 </button>
@@ -688,7 +684,7 @@
             options.drilldown = true;
             options.focusable = true;
           }
-          if (data.has('table')) options.table = 'sr-only';
+          if (data.has('table')) options.table = true;
           if (data.has('legend')) options.legend = true;
           const size = data.get('size');
           if (size === 'compact') Object.assign(options, { width: 260, height: 150 });
@@ -705,7 +701,7 @@
           const palette = new FormData(form).get('palette');
           if (palette && palette !== 'default') preview.dataset.uifPalette = palette;
           else delete preview.dataset.uifPalette;
-          if (options.table) preview.dataset.uifChartTable = 'sr-only';
+          if (options.table) preview.dataset.uifChartTable = 'true';
           else delete preview.dataset.uifChartTable;
           if (options.drilldown) preview.dataset.uifDrilldown = 'event';
           else delete preview.dataset.uifDrilldown;

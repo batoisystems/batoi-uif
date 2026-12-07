@@ -46,7 +46,7 @@ describe('scoped forms and cancellation', () => {
     const input = form.querySelector('input')!;
     input.dispatchEvent(new Event('input', { bubbles: true })); input.dataset.uifTouched = 'true';
     submit();
-    expect(form.getAttribute('aria-busy')).toBe('');
+    expect(form.getAttribute('aria-busy')).toBe('true');
     form.reset();
     expect(form.dataset.uifState).toBe('idle');
     expect(form.hasAttribute('aria-busy')).toBe(false);

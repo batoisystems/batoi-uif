@@ -13,6 +13,11 @@ export default defineConfig({
   ],
   test: {
     environment: 'jsdom',
-    include: ['packages/**/src/**/*.test.ts', 'scripts/**/*.test.ts'],
+    include: [
+      'packages/**/src/**/*.test.ts',
+      'scripts/**/*.test.ts',
+      'apps/rad-react-native/*.test.tsx',
+      'apps/rad-native/*.test.ts',
+    ],
   },
 });

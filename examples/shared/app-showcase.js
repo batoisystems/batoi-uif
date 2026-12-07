@@ -8,15 +8,25 @@ function setOption(name, value) {
   page.dataset[name] = value;
 }
 
-function copySnippet(button) {
+async function copySnippet(button) {
   if (!snippet) return;
-  navigator.clipboard?.writeText(snippet.value.trim());
-  const label = button.textContent;
-  button.textContent = 'Copied';
-  window.setTimeout(() => {
-    button.textContent = label;
-    mountIcons(button);
-  }, 1200);
+  const container = button.parentElement;
+  let status = container.querySelector('[data-example-copy-status]');
+  if (!status) {
+    status = document.createElement('span');
+    status.dataset.exampleCopyStatus = '';
+    status.setAttribute('role', 'status');
+    container.append(status);
+  }
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(snippet.value.trim());
+    status.textContent = 'Copied the starter markup.';
+  } catch {
+    snippet.focus();
+    snippet.select();
+    status.textContent = 'Automatic copy is unavailable. Copy the selected markup manually.';
+  }
 }
 
 document.addEventListener('change', (event) => {
@@ -28,7 +38,7 @@ document.addEventListener('change', (event) => {
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-example-copy]');
   if (!button) return;
-  copySnippet(button);
+  void copySnippet(button);
 });
 
 autoStart();
