@@ -18,9 +18,9 @@
     "build": "tsup src/index.ts --format esm --dts --clean"
   },
   "dependencies": {
-    "@batoi/uif-core": "4.1.0",
-    "@batoi/uif-dom": "4.1.0",
-    "@batoi/uif-net": "4.1.0"
+    "@batoi/uif-core": "4.2.0",
+    "@batoi/uif-dom": "4.2.0",
+    "@batoi/uif-net": "4.2.0"
   },
   "license": "Apache-2.0"
 }

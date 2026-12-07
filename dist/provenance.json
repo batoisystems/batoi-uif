@@ -182,13 +182,13 @@
         {
           "uri": "file:package-lock.json",
           "digest": {
-            "sha256": "71faa50f29e564309b840bf27d5b09d24aabe9f85cca28ae55014b14299f8470"
+            "sha256": "5163f2fe24273f4767ccc4fc26a24a382033557c354bef2bd8ef13f37c9d755c"
           }
         },
         {
           "uri": "uif:workspace-build-inputs",
           "digest": {
-            "sha256": "4fe3c3fb2af4df7155548a75a5032f28594781c63f62c2637bc05775479342a3"
+            "sha256": "f823daa394be950e09fff10aabd9d9945ecff492c47328e87e419dbe4fc8bf24"
           }
         }
       ]
